@@ -3,7 +3,7 @@
 
 :link_to_translation:`en:[English]`
 
-.. only:: not esp32p4 and not esp32c5 and not esp32c61 and not other
+.. only:: not other
 
     相关文档
     --------
@@ -23,7 +23,7 @@
 开发者社区
 ----------
 
-.. only:: not other and not esp32c5 and not esp32c61
+.. only:: not other
 
     - `{IDF_TARGET_NAME} ESP-IDF 编程指南 <https://docs.espressif.com/projects/esp-idf/zh_CN/latest/{IDF_TARGET_PATH_NAME}/index.html>`__ – ESP-IDF 开发框架的文档中心。
     - `ESP-IoT-Solution 编程指南 <https://docs.espressif.com/projects/esp-iot-solution/zh_CN/latest/index.html>`__ – ESP-IoT-Solution 开发框架的文档中心。
@@ -37,7 +37,7 @@
     - SDK 和演示、App、工具、AT 等下载资源 |br|
       https://espressif.com/zh-hans/support/download/sdks-demos
 
-.. only:: other or esp32c5 or esp32c61
+.. only:: other
 
     - `ESP-IDF 编程指南 <https://docs.espressif.com/projects/esp-idf/zh_CN/latest/esp32/index.html>`__ – ESP-IDF 开发框架的文档中心。
     - `ESP-IoT-Solution 编程指南 <https://docs.espressif.com/projects/esp-iot-solution/zh_CN/latest/index.html>`__ – ESP-IoT-Solution 开发框架的文档中心。

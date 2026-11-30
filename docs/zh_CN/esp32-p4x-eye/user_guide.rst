@@ -4,6 +4,10 @@ ESP32-P4X-EYE
 
 :link_to_translation:`en:[English]`
 
+.. note::
+
+    要识别所使用的芯片版本，请查看 `ESP32-P4 系列芯片勘误表`_ > `芯片版本标识`_。
+
 本指南将帮助您快速上手 ESP32-P4X-EYE，并提供该款开发板的详细信息。
 
 ESP32-P4X-EYE 是一款基于 ESP32-P4 芯片的视觉开发板，主要面向摄像头应用。ESP32-P4 搭载双核 RISC-V 处理器，支持最大 32 MB PSRAM。此外，ESP32-P4 支持 USB 2.0 标准, MIPI-CSI/DSI, H264 Encoder 等多种外设，可满足客户对低成本、高性能、低功耗的多媒体产品的开发需求。
@@ -346,13 +350,20 @@ ESP32-C6-MINI-1U 模组接口
 
    请前往 `esp-dev-kits 文档 HTML 网页版本 <https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/{IDF_TARGET_PATH_NAME}/index.html>`_ 下载以下文档。
 
+-  `ESP32-P4 系列芯片技术规格书`_ (PDF)
+-  `ESP32-C6-MINI-1 & ESP32-C6-MINI-1U 技术规格书`_ (PDF)
 -  `ESP32-P4X-EYE 参考设计`_ (ZIP)
+-  `ESP32-P4 系列芯片勘误表`_
 -  `摄像头规格书`_ (PDF)
 -  `显示屏规格书`_ (PDF)
 -  `ST7789VW 规格书`_ (PDF)
 -  `OV2710 概述`_ (PDF)
 
+.. _ESP32-P4 系列芯片技术规格书: https://documentation.espressif.com/esp32-p4_datasheet_cn.pdf
+.. _ESP32-C6-MINI-1 & ESP32-C6-MINI-1U 技术规格书: https://documentation.espressif.com/esp32-c6-mini-1_mini-1u_datasheet_cn.pdf
 .. _ESP32-P4X-EYE 参考设计: https://documentation.espressif.com/ESP32-P4X-EYE-CN.zip
+.. _ESP32-P4 系列芯片勘误表: https://docs.espressif.com/projects/esp-chip-errata/zh_CN/latest/esp32p4/index.html
+.. _芯片版本标识: https://docs.espressif.com/projects/esp-chip-errata/zh_CN/latest/esp32p4/01-chip-identification/index.html#
 .. _ST7789VW 规格书: https://dl.espressif.com/AE/esp-dev-kits/ST7789VW芯片手册.pdf
 .. _OV2710 概述: https://dl.espressif.com/AE/esp-dev-kits/ov2710pbv1.1web.pdf
 .. _摄像头规格书: https://dl.espressif.com/AE/esp-dev-kits/HDF2710-47-MIPI-V2.0.pdf

@@ -4,6 +4,10 @@ ESP32-P4X-C5-Function-EV-Board
 
 :link_to_translation:`zh_CN:[中文]`
 
+.. note::
+
+    To identify the embedded chip revision, refer to `ESP32-P4 Series SoC Errata`_ > `Chip Revision Identification`_.
+
 This user guide will help you get started with ESP32-P4X-C5-Function-EV-Board and will also provide more in-depth information.
 
 The document consists of the following major sections:
@@ -414,6 +418,8 @@ Related Documents
 
    Please download the following documents from `the HTML version of esp-dev-kits Documentation <https://docs.espressif.com/projects/esp-dev-kits/en/latest/{IDF_TARGET_PATH_NAME}/index.html>`_.
 
+* `ESP32-P4 Series Datasheet`_ (PDF)
+* `ESP32-C5-MINI-1 & ESP32-C5-MINI-1U Datasheet`_ (PDF)
 * `ESP32-P4X-C5-Function-EV-Board Schematics`_ (PDF)
 * `ESP32-P4X-C5-Function-EV-Board PCB Layout`_ (PDF)
 * `ESP32-P4X-C5-Function-EV-Board Dimensions`_ (PDF)
@@ -431,6 +437,8 @@ Related Documents
 * `LCD Adapter Board Reference Design`_ (ZIP)
 * `Camera Adapter Board Reference Design`_ (ZIP)
 
+.. _ESP32-P4 Series Datasheet: https://documentation.espressif.com/esp32-p4_datasheet_en.pdf
+.. _ESP32-C5-MINI-1 & ESP32-C5-MINI-1U Datasheet: https://documentation.espressif.com/esp32-c5-mini-1_mini-1u_datasheet_en.pdf
 .. _ESP32-P4X-C5-Function-EV-Board Schematics: https://dl.espressif.com/schematics/ESP32_P4X_C5_Function_EV_board-2.0-schematics.pdf
 .. _ESP32-P4X-C5-Function-EV-Board PCB Layout: https://dl.espressif.com/schematics/ESP32_P4X_C5_Function_EV_board-2.0-pcb-layout.pdf
 .. _ESP32-P4X-C5-Function-EV-Board Dimensions: https://dl.espressif.com/schematics/ESP32_P4X_C5_Function_EV_board-2.0-dimensions.pdf
@@ -447,6 +455,8 @@ Related Documents
 .. _Camera Adapter Board PCB Layout: https://dl.espressif.com/dl/schematics/esp32-p4-function-ev-board-camera-subboard-pcb-layout.pdf
 .. _LCD Adapter Board Reference Design: https://dl.espressif.com/schematics/LCD Adapter Board Reference Design.zip
 .. _Camera Adapter Board Reference Design: https://dl.espressif.com/schematics/Camera Adapter Board Reference Design.zip
+.. _Chip Revision Identification: https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp32p4/01-chip-identification/index.html#
+.. _ESP32-P4 Series SoC Errata: https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp32p4/index.html
 
 For further design documentation for the board, please contact us at `sales@espressif.com <sales@espressif.com>`_.
 
