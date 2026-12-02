@@ -4,6 +4,10 @@ ESP32-P4X-C5-Function-EV-Board
 
 :link_to_translation:`en: [English]`
 
+.. note::
+
+    要识别所使用的芯片版本，请查看 `ESP32-P4 系列芯片勘误表`_ > `芯片版本标识`_。
+
 本指南将帮助您快速上手 ESP32-P4X-C5-Function-EV-Board，并提供该款开发板的详细信息。
 
 本指南包括如下内容：
@@ -414,6 +418,8 @@ J1
 
    请前往 `esp-dev-kits 文档 HTML 网页版本 <https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/{IDF_TARGET_PATH_NAME}/index.html>`_ 下载以下文档。
 
+* `ESP32-P4 系列芯片技术规格书`_ (PDF)
+* `ESP32-C5-MINI-1 & ESP32-C5-MINI-1U 技术规格书`_ (PDF)
 * `ESP32-P4X-C5-Function-EV-Board 原理图`_ (PDF)
 * `ESP32-P4X-C5-Function-EV-Board PCB 布局图`_ (PDF)
 * `ESP32-P4X-C5-Function-EV-Board 尺寸图`_ (PDF)
@@ -431,6 +437,8 @@ J1
 * `显示屏适配板参考设计`_ (ZIP)
 * `摄像头适配板参考设计`_ (ZIP)
 
+.. _ESP32-P4 系列芯片技术规格书: https://documentation.espressif.com/esp32-p4_datasheet_cn.pdf
+.. _ESP32-C5-MINI-1 & ESP32-C5-MINI-1U 技术规格书: https://documentation.espressif.com/esp32-c5-mini-1_mini-1u_datasheet_cn.pdf
 .. _ESP32-P4X-C5-Function-EV-Board 原理图: https://dl.espressif.com/schematics/ESP32_P4X_C5_Function_EV_board-2.0-schematics.pdf
 .. _ESP32-P4X-C5-Function-EV-Board PCB 布局图: https://dl.espressif.com/schematics/ESP32_P4X_C5_Function_EV_board-2.0-pcb-layout.pdf
 .. _ESP32-P4X-C5-Function-EV-Board 尺寸图: https://dl.espressif.com/schematics/ESP32_P4X_C5_Function_EV_board-2.0-dimensions.pdf
@@ -447,6 +455,8 @@ J1
 .. _摄像头适配板 PCB 布局图: https://dl.espressif.com/dl/schematics/esp32-p4-function-ev-board-camera-subboard-pcb-layout.pdf
 .. _显示屏适配板参考设计: https://dl.espressif.com/schematics/LCD Adapter Board Reference Design.zip
 .. _摄像头适配板参考设计: https://dl.espressif.com/schematics/Camera Adapter Board Reference Design.zip
+.. _芯片版本标识: https://docs.espressif.com/projects/esp-chip-errata/zh_CN/latest/esp32p4/01-chip-identification/index.html#
+.. _ESP32-P4 系列芯片勘误表: https://docs.espressif.com/projects/esp-chip-errata/zh_CN/latest/esp32p4/index.html
 
 有关本开发板的更多设计文档，请联系我们的商务部门 `sales@espressif.com <sales@espressif.com>`_。
 

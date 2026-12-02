@@ -3,7 +3,7 @@ Related Documentation and Resources
 
 :link_to_translation:`zh_CN:[中文]`
 
-.. only:: not esp32p4 and not esp32c5 and not esp32c61 and not other
+.. only:: not other
 
     Related Documentation
     ---------------------
@@ -23,7 +23,7 @@ Related Documentation and Resources
 Developer Zone
 --------------
 
-.. only:: not other and not esp32c5 and not esp32c61
+.. only:: not other
 
     - `ESP-IDF Programming Guide for {IDF_TARGET_NAME} <https://docs.espressif.com/projects/esp-idf/en/latest/{IDF_TARGET_PATH_NAME}/index.html>`__ – Extensive documentation for the ESP-IDF development framework.
     - `ESP-IoT-Solution Programming Guide <https://docs.espressif.com/projects/esp-iot-solution/en/latest/index.html>`__ - Extensive documentation for the ESP-IoT-Solution development framework.
@@ -37,7 +37,7 @@ Developer Zone
     - See the tabs SDKs and Demos, Apps, Tools, AT Firmware. |br|
       https://espressif.com/en/support/download/sdks-demos
 
-.. only:: other or esp32c5 or esp32c61
+.. only:: other
 
     - `ESP-IDF Programming Guide <https://docs.espressif.com/projects/esp-idf/en/latest/esp32/index.html>`__ – Extensive documentation for the ESP-IDF development framework.
     - `ESP-IoT-Solution Programming Guide <https://docs.espressif.com/projects/esp-iot-solution/en/latest/index.html>`__ - Extensive documentation for the ESP-IoT-Solution development framework.

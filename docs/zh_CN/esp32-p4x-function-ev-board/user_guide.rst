@@ -470,6 +470,8 @@ J1
 
    请前往 `esp-dev-kits 文档 HTML 网页版本 <https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/{IDF_TARGET_PATH_NAME}/index.html>`_ 下载以下文档。
 
+* `ESP32-P4 系列芯片技术规格书`_ (PDF)
+* `ESP32-C6-MINI-1 & ESP32-C6-MINI-1U 技术规格书`_ (PDF)
 * `ESP32-P4X-Function-EV-Board 参考设计`_ (ZIP)
 * `ESP32-P4 系列芯片勘误表`_
 * `1.0K-GT-15PB 规格书`_ (PDF)
@@ -486,6 +488,8 @@ J1
 
 有关本开发板的更多设计文档，请联系我们的商务部门 `sales@espressif.com <sales@espressif.com>`_。
 
+.. _ESP32-P4 系列芯片技术规格书: https://documentation.espressif.com/esp32-p4_datasheet_cn.pdf
+.. _ESP32-C6-MINI-1 & ESP32-C6-MINI-1U 技术规格书: https://documentation.espressif.com/esp32-c6-mini-1_mini-1u_datasheet_cn.pdf
 .. _ESP32-P4X-Function-EV-Board 参考设计: https://documentation.espressif.com/ESP32-P4X-Function-EV-Board-CN.zip
 .. _ESP32-P4 系列芯片勘误表: https://docs.espressif.com/projects/esp-chip-errata/zh_CN/latest/esp32p4/index.html
 .. _1.0K-GT-15PB 规格书: https://dl.espressif.com/dl/schematics/1.0K-GT-15PB_specification.pdf

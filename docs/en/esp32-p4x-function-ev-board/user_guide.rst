@@ -470,6 +470,8 @@ Related Documents
 
    Please download the following documents from `the HTML version of esp-dev-kits Documentation <https://docs.espressif.com/projects/esp-dev-kits/en/latest/{IDF_TARGET_PATH_NAME}/index.html>`_.
 
+* `ESP32-P4 Series Datasheet`_ (PDF)
+* `ESP32-C6-MINI-1 & ESP32-C6-MINI-1U Datasheet`_ (PDF)
 * `ESP32-P4X-Function-EV-Board Reference Design`_ (ZIP)
 * `ESP32-P4 Series SoC Errata`_
 * `1.0K-GT-15PB Specification`_ (PDF)
@@ -486,6 +488,8 @@ Related Documents
 
 For further design documentation for the board, please contact us at `sales@espressif.com <sales@espressif.com>`_.
 
+.. _ESP32-P4 Series Datasheet: https://documentation.espressif.com/esp32-p4_datasheet_en.pdf
+.. _ESP32-C6-MINI-1 & ESP32-C6-MINI-1U Datasheet: https://documentation.espressif.com/esp32-c6-mini-1_mini-1u_datasheet_en.pdf
 .. _ESP32-P4X-Function-EV-Board Reference Design: https://documentation.espressif.com/ESP32-P4X-Function-EV-Board-EN.zip
 .. _ESP32-P4 Series SoC Errata: https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp32p4/index.html
 .. _1.0K-GT-15PB Specification: https://dl.espressif.com/dl/schematics/1.0K-GT-15PB_specification.pdf

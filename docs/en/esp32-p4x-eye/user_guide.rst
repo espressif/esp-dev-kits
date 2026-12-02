@@ -4,6 +4,10 @@ ESP32-P4X-EYE
 
 :link_to_translation:`zh_CN:[中文]`
 
+.. note::
+
+    To identify the embedded chip revision, refer to `ESP32-P4 Series SoC Errata`_ > `Chip Revision Identification`_.
+
 This user guide will help you get started with ESP32-P4X-EYE and will also provide more in-depth information.
 
 ESP32-P4X-EYE is a vision development board based on the ESP32-P4 chip, mainly targeting camera applications. ESP32-P4 features a dual-core RISC-V processor and supports up to 32 MB of PSRAM. In addition, ESP32-P4 supports USB 2.0 standard, MIPI-CSI/DSI, H264 Encoder, and various other peripherals. With all of its outstanding features, the board is an ideal choice for developing low-cost, high-performance, low-power network-connected audio and video products.
@@ -346,13 +350,20 @@ Related Documents
 
    Please download the following documents from `the HTML version of esp-dev-kits Documentation <https://docs.espressif.com/projects/esp-dev-kits/en/latest/{IDF_TARGET_PATH_NAME}/index.html>`_.
 
+-  `ESP32-P4 Series Datasheet`_ (PDF)
+-  `ESP32-C6-MINI-1 & ESP32-C6-MINI-1U Datasheet`_ (PDF)
 -  `ESP32-P4X-EYE Reference Design`_ (ZIP)
+-  `ESP32-P4 Series SoC Errata`_
 -  `Camera Datasheet`_ (PDF)
 -  `Display Datasheet`_ (PDF)
 -  `ST7789VW Datasheet`_ (PDF)
 -  `OV2710 Overview`_ (PDF)
 
+.. _ESP32-P4 Series Datasheet: https://documentation.espressif.com/esp32-p4_datasheet_en.pdf
+.. _ESP32-C6-MINI-1 & ESP32-C6-MINI-1U Datasheet: https://documentation.espressif.com/esp32-c6-mini-1_mini-1u_datasheet_en.pdf
 .. _ESP32-P4X-EYE Reference Design: https://documentation.espressif.com/ESP32-P4X-EYE-EN.zip
+.. _ESP32-P4 Series SoC Errata: https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp32p4/index.html
+.. _Chip Revision Identification: https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp32p4/01-chip-identification/index.html#
 .. _ST7789VW Datasheet: https://dl.espressif.com/AE/esp-dev-kits/ST7789VW芯片手册.pdf
 .. _OV2710 Overview: https://dl.espressif.com/AE/esp-dev-kits/ov2710pbv1.1web.pdf
 .. _Camera Datasheet: https://dl.espressif.com/AE/esp-dev-kits/HDF2710-47-MIPI-V2.0.pdf
