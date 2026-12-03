@@ -311,6 +311,7 @@ In summary, the ESP32-P4X-C5-Function-EV-Board and the LCD adapter board are con
 .. note::
 
   - If you power the LCD adapter board by connecting a USB cable to its J1 header, you do not need to connect its 5V and GND pins to the corresponding pins on the development board.
+  - When using the official `ESP-BSP <https://github.com/espressif/esp-bsp/tree/master/bsp/esp32_p4_function_ev_board>`__ (``esp32_p4_function_ev_board``), ``CONFIG_BSP_LCD_TYPE_1024_600`` (``Board Support Package (ESP32-P4)`` > ``Display`` > ``Select LCD type`` > ``LCD 7-inch 1024x600 - ek79007``) is enabled by default and matches the GPIO26 (PWM) and GPIO27 (RST_LCD) wiring above. If another display type is selected in ``menuconfig``, the BSP backlight and reset GPIO assignments will differ.
   - To use the camera, connect the camera adapter board to the MIPI CSI connector on the development board using the camera ribbon cable (**forward direction**).
 
 Software Setup
