@@ -236,6 +236,7 @@ ESP32-P4-Function-EV-Board 的包装盒中包含以下可选配件：
 .. 注解::
 
   - 如果使用外接 USB 供电连接 LCD 屏幕适配板，则不需要连接 5V 和 GND 引脚。
+  - 使用官方板级支持包 `ESP-BSP <https://github.com/espressif/esp-bsp/tree/master/bsp/esp32_p4_function_ev_board>`__ (``esp32_p4_function_ev_board``) 时，默认已启用 ``CONFIG_BSP_LCD_TYPE_1024_600`` （位于 ``menuconfig`` 中的 ``Board Support Package (ESP32-P4)`` > ``Display`` > ``Select LCD type`` > ``LCD 7-inch 1024x600 - ek79007``），与上述 GPIO26 (PWM) 和 GPIO27 (RST_LCD) 接线一致。如果在 ``menuconfig`` 中选择了其他显示屏类型，BSP 中的背光和复位引脚分配将随之变化。
   - 如需使用摄像头，请将摄像头排线（**同向线序**）连接至摄像头适配板和开发板的 MIPI CSI 连接器。
 
 软件设置
