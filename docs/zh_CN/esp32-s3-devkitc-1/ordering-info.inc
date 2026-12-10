@@ -18,7 +18,7 @@
      - PSRAM
      - 天线
    * - ESP32-S3-DevKitC-1-N32R16V
-     - ESP32-S3-WROOM-2-N32R16V
+     - ESP32-S3-WROOM-2
      - 32 MB
      - 16 MB
      - PCB 板载天线
@@ -33,22 +33,22 @@
      - 8 MB
      - 外部天线连接器
    * - ESP32-S3-DevKitC-1-N8（停产）
-     - ESP32-S3-WROOM-1-N8
+     - ESP32-S3-WROOM-1
      - 8 MB
      - ---
      - PCB 板载天线
    * - ESP32-S3-DevKitC-1-N8R2（停产）
-     - ESP32-S3-WROOM-1-N8R2
+     - ESP32-S3-WROOM-1
      - 8 MB
      - 2 MB
      - PCB 板载天线
    * - ESP32-S3-DevKitC-1U-N8（停产）
-     - ESP32-S3-WROOM-1U-N8
+     - ESP32-S3-WROOM-1U
      - 8 MB
      - ---
      - 外部天线连接器
    * - ESP32-S3-DevKitC-1U-N8R2（停产）
-     - ESP32-S3-WROOM-1U-N8R2
+     - ESP32-S3-WROOM-1U
      - 8 MB
      - 2 MB
      - 外部天线连接器

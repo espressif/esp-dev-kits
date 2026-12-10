@@ -789,7 +789,7 @@ documents:
       document_type: guide
       document_type_old_website: guide
       version: latest
-      revision_date: 2026-07-22
+      revision_date: 2026-12-21
       language: en
       document_storage: docs
       document_link: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html
@@ -814,7 +814,7 @@ documents:
       document_type: guide
       document_type_old_website: guide
       version: latest
-      revision_date: 2026-07-22
+      revision_date: 2026-12-21
       language: cn
       document_storage: docs
       document_link: https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html
@@ -1743,7 +1743,7 @@ documents:
       document_type_old_website: guide
       document_status: active
       version: latest
-      revision_date: 2026-07-22
+      revision_date: 2026-12-21
       language: en
       document_storage: docs
       document_link: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html
@@ -1769,7 +1769,7 @@ documents:
       document_type_old_website: guide
       document_status: active
       version: latest
-      revision_date: 2026-07-22
+      revision_date: 2026-12-21
       language: cn
       document_storage: docs
       document_link: https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html

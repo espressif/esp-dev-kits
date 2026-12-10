@@ -61,13 +61,13 @@ The key components of the board are described in a counter-clockwise direction.
    * - Pin Headers
      - All available GPIO pins (except for the SPI bus for flash) are broken out to the pin headers on the board for easy interfacing and programming. For details, please see :ref:`user-guide-s3-devkitc-1-v1-header-blocks`.
    * - USB-to-UART Port
-     - A Micro-USB port used for power supply to the board, for flashing applications to the chip, as well as for communication with the chip via the on-board USB-to-UART bridge.
+     - A Micro-B port used for power supply to the board, for flashing applications to the chip, as well as for communication with the chip via the on-board USB-to-UART bridge.
    * - Boot Button
      - Download button. Holding down **Boot** and then pressing **Reset** initiates Firmware Download mode for downloading firmware through the serial port.
    * - Reset Button
      - Press this button to restart the system.
    * - ESP32-S3 USB Port
-     - ESP32-S3 full-speed USB OTG interface, compliant with the USB 1.1 specification. The interface is used for power supply to the board, for flashing applications to the chip, for communication with the chip using USB 1.1 protocols, as well as for JTAG debugging.
+     - A Micro-B port connected to the internal USB-Serial-JTAG interface by default. It complies with full-speed USB 1.1 (12 Mbps), and can be used to power the board, flash firmware, communicate over the serial port, monitor logs, and perform JTAG debugging. After software switches the internal PHY to USB OTG, this port can be used as USB OTG. VBUS on this USB port only powers the board and cannot output 5 V to peripherals. In Device mode, connect it directly to a computer. In Host mode, an OTG adapter cable is required, and 5 V for the connected USB peripheral (such as a keyboard or a USB flash drive) must be supplied externally.
    * - USB-to-UART Bridge
      - Single USB-to-UART bridge chip provides transfer rates up to 3 Mbps.
    * - RGB LED
