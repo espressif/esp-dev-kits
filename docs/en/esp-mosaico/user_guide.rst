@@ -251,6 +251,10 @@ Hardware Notes
    The Type-C port can power the device. The onboard battery is charged at a rated current of 65 mA. When a USB sink device is attached, the Type-C port automatically switches to source mode, with a maximum output of 5 V / 500 mA. If the load exceeds 1 A, the port shuts off automatically and recovers after a period of time.
    The left and right module interfaces also provide outward 3.3 V and 5 V rails (``3V`` / ``5V``). These rails are output only when GPIO60 is driven low. ``VIN`` is an input supply pin that can also charge the onboard battery.
 
+3. Pre-programmed eFuse
+
+   The onboard ESP32-S31 comes with several irreversible eFuses programmed at the factory (including flash supply voltage selection, hardware version, a device-unique HMAC key, and a factory test marker). Before enabling Secure Boot, flash encryption, or burning custom eFuses, review :ref:`Pre-programmed-efuse_esp-mosaico-v1.2_en` to avoid reusing occupied eFuse blocks.
+
 Software Setup
 ^^^^^^^^^^^^^^
 
@@ -809,6 +813,102 @@ Pins are listed clockwise around the connector, starting from Pin1 (odd-numbered
 
   When the left camera module claims DVP pins, GPIO14 (EEPROM address-select) is reused as DVP D4 and EEPROM access to that slot is suspended until the camera resource is released. See :doc:`user_guide_camera` and :doc:`user_guide_interact` for the camera module and multi-function interaction module.
 
+.. _Pre-programmed-efuse_esp-mosaico-v1.2_en:
+
+Pre-programmed eFuse
+--------------------
+
+The onboard ESP32-S31 has several irreversible eFuse fields pre-programmed before shipment to fix the onboard flash supply voltage, identify the mainboard hardware revision, support factory application authentication, and record manufacturing test status. The table below summarizes the physical blocks, fields, configured values, and protection states of these pre-programmed eFuses.
+
+.. container:: wide-table-scroll
+
+   .. list-table:: ESP-Mosaico Pre-programmed eFuse
+      :header-rows: 1
+      :widths: 16 30 26 8 20
+
+      * - Purpose
+        - Physical Block / Field
+        - Value / Configuration
+        - Read Prot.
+        - Write Prot.
+      * - Flash supply voltage selection
+        - ``BLOCK0``: ``PMU_FLASH_POWER_SEL``, ``PMU_FLASH_POWER_SEL_EN``
+        - Both set to ``1`` (``0x1``); fixes flash supply to 3.3 V
+        - Readable
+        - None
+      * - Hardware version
+        - ``BLOCK3`` (``BLOCK_USR_DATA``), bits 0–15 (custom field ``USER_DATA.HW_VERSION``, ``espefuse`` field ``USER_DATA_HW_VERSION``)
+        - 16-bit unsigned little-endian integer: ``(major << 8) | minor`` (``0x0102`` for V1.2, ``0x0100`` for V1.0, ``0x0000`` means unprogrammed)
+        - Readable
+        - Entire block
+      * - Device-unique HMAC key
+        - ``BLOCK5`` (``BLOCK_KEY1``), 256-bit
+        - 32-byte device-unique random key; ``KEY_PURPOSE_1`` = ``HMAC_UP``
+        - Not readable
+        - Entire block
+      * - Factory test marker
+        - ``BLOCK8`` (``BLOCK_KEY4``), bit 0 (custom field ``KEY4.FACTORY_TEST_PASSED``, ``espefuse`` field ``KEY4_FACTORY_TEST_PASSED``)
+        - Bit 0 = ``1``, remaining bits = ``0``; ``KEY_PURPOSE_4`` remains ``USER``
+        - Readable
+        - Entire block (incl. ``KEY_PURPOSE_4``)
+
+.. note::
+
+  All eFuse bits are one-time programmable (OTP): once burned, the change is permanent and cannot be reversed. "Write protection" in the table above means further bit programming to that block is disabled. For detailed information, see the `eFuse Manager <https://docs.espressif.com/projects/esp-idf/en/latest/esp32s31/api-reference/system/efuse.html>`__ documentation.
+
+.. warning::
+
+  When configuring Secure Boot, flash encryption, or custom keys, **do not use BLOCK5 (BLOCK_KEY1) or BLOCK8 (BLOCK_KEY4)** — they are occupied by the factory and permanently locked. Use ``BLOCK6`` (``BLOCK_KEY2``) or ``BLOCK7`` (``BLOCK_KEY3``) instead.
+
+Supplementary notes on each pre-programmed block:
+
+- **BLOCK0** (flash supply voltage): Fixed to 3.3 V (matching the onboard SPI NOR flash); no extra configuration required, and external strapping levels do not override it.
+- **BLOCK3** (hardware version): Used by firmware and the BSP for runtime hardware revision detection. Because the block uses RS coding, no additional custom data (e.g., serial numbers, custom MAC addresses) can be appended after the factory write.
+- **BLOCK5** (HMAC key): Used by the factory firmware for hardware HMAC cloud authentication; both read- and write-protected, so the plaintext key cannot be read back.
+- **BLOCK8** (factory test marker): Although only 1 bit is used, RS coding plus write protection on both the data block and ``KEY_PURPOSE_4`` permanently lock the entire block.
+
+Custom eFuse Table
+^^^^^^^^^^^^^^^^^^
+
+Two custom eFuse CSV table attachments are provided for host-side ``espefuse`` inspection or firmware-side parsing of custom fields:
+
+- :download:`esp_efuse_custom_table_hw_version.csv <../../_static/esp-mosaico/esp_efuse_custom_table_hw_version.csv>` — defines only ``USER_DATA.HW_VERSION``; suitable for ESP-IDF ``CONFIG_EFUSE_CUSTOM_TABLE`` integration or quick hardware-version lookup.
+- :download:`esp_efuse_custom_table.csv <../../_static/esp-mosaico/esp_efuse_custom_table.csv>` — defines both ``USER_DATA.HW_VERSION`` and ``KEY4.FACTORY_TEST_PASSED``; suitable for a complete check of all factory pre-programmed fields.
+
+.. note::
+
+  Built-in fields (``PMU_FLASH_POWER_SEL``, ``PMU_FLASH_POWER_SEL_EN``, ``BLOCK_USR_DATA``, ``BLOCK_KEY1``, ``KEY_PURPOSE_1``, ``BLOCK_KEY4``, ``KEY_PURPOSE_4``) are natively recognized by ``espefuse`` and do not need to be redefined in the CSV.
+
+Inspection Commands
+^^^^^^^^^^^^^^^^^^^
+
+``espefuse summary`` is read-only and does not modify any eFuse bits. Replace ``<PORT>`` with the actual serial port (e.g., ``/dev/ttyACM0`` on Linux, ``COM5`` on Windows).
+
+Check hardware version only:
+
+.. code-block:: bash
+
+   espefuse --chip esp32s31 --port <PORT> \
+       --extend-efuse-table esp_efuse_custom_table_hw_version.csv \
+       summary USER_DATA_HW_VERSION
+
+Check all factory pre-programmed eFuses:
+
+.. code-block:: bash
+
+   espefuse --chip esp32s31 --port <PORT> \
+       --extend-efuse-table esp_efuse_custom_table.csv \
+       summary \
+       PMU_FLASH_POWER_SEL PMU_FLASH_POWER_SEL_EN \
+       USER_DATA_HW_VERSION BLOCK_USR_DATA \
+       BLOCK_KEY1 KEY_PURPOSE_1 \
+       KEY4_FACTORY_TEST_PASSED BLOCK_KEY4 KEY_PURPOSE_4
+
+.. note::
+
+  - ``USER_DATA_HW_VERSION`` is a 16-bit unsigned integer: ``major = raw >> 8``, ``minor = raw & 0xFF``. For example, a V1.2 board returns ``0x0102``; raw ``BLOCK_USR_DATA`` starts with ``02 01`` due to little-endian storage.
+  - To read the hardware version in firmware: enable ``CONFIG_EFUSE_CUSTOM_TABLE`` pointing to ``esp_efuse_custom_table_hw_version.csv``, then call ``esp_efuse_read_field_blob(ESP_EFUSE_USER_DATA_HW_VERSION, &version, 16)``.
+
 Hardware Revision Details
 ==========================
 
@@ -833,6 +933,7 @@ Related Documents
 -  `ESP-Mosaico BaseBoard V1.2 Schematic`_ (PDF)
 -  `2.16-inch 480 × 480 QSPI AMOLED Display Datasheet`_ (PDF)
 -  `ESP32-S31 Series Datasheet`_ (HTML)
+-  `ESP32-S31 eFuse Manager`_ (HTML)
 -  :doc:`Camera Module User Guide <user_guide_camera>`
 -  :doc:`Multi-function Interaction Module User Guide <user_guide_interact>`
 -  `ESP-Mosaico User Guide`_ (HTML)
@@ -843,6 +944,7 @@ Related Documents
 .. _ESP-Mosaico BaseBoard V1.2 Schematic: https://dl.espressif.com/AE/Mosaico/SCH_SCH_ESP-Mosaico_BaseBoard_A_V1_2_1_2026-09-24.pdf
 .. _2.16-inch 480 × 480 QSPI AMOLED Display Datasheet: https://dl.espressif.com/AE/H0216F002AMT004-1%20V1%E8%A7%84%E6%A0%BC%E4%B9%A62.16%E5%AF%B8%20480X480%20QSPI%20MIPI%20%20AMOLED.pdf
 .. _ESP32-S31 Series Datasheet: https://documentation.espressif.com/esp32-s31_datasheet_en.html
+.. _ESP32-S31 eFuse Manager: https://docs.espressif.com/projects/esp-idf/en/latest/esp32s31/api-reference/system/efuse.html
 .. _ESP-Mosaico User Guide: https://mosaico.espressif.com/guide/
 .. _ESP-Mosaico Firmware Update: https://mosaico.espressif.com/firmware-update/
 .. _ESP-Claw: https://esp-claw.com/en/

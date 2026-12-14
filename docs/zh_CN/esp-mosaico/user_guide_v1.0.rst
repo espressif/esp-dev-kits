@@ -10,13 +10,13 @@ ESP-Mosaico V1.0
 
   本文档对应 CoreBoard **V1.0** 硬件。请查看主板上的丝印版本号，以确认您的开发板版本。
 
-  摄像头模块 **仅支持左侧插槽** （``H2``），请勿插入右侧插槽。安装与使用说明请参阅 :doc:`摄像头模块用户指南 <user_guide_camera>`。
+  摄像头模块 **仅支持左侧插槽** (``H2``)，请勿插入右侧插槽。安装与使用说明请参阅 :doc:`摄像头模块用户指南 <user_guide_camera>`。
 
 本指南将帮助您快速上手 ESP-Mosaico，并提供该款开发板的详细信息。
 
 ESP-Mosaico 是一款基于 ESP32-S31 的可扩展智能交互开发套件，适用于磁吸扩展玩具、运动感知交互、方形触摸屏 HMI、端侧语音与多媒体等应用。设备集成 480 × 480 QSPI 方形触摸屏、ES8311 音频编解码、NS4150B 功放、BMI270 六轴 IMU、双 BMM150 磁力计、SPI NAND flash，以及左右两个 2 × 10P、2.54 mm 标准间距端子的模块接口。
 
-ESP-Mosaico 主控采用乐鑫 ESP32-S31，支持 2.4 GHz Wi-Fi 6（IEEE 802.11b/g/n/ax）、Bluetooth® 5.4（LE + BR/EDR）以及 IEEE 802.15.4（Thread / Zigbee）。存储方面，整机配置封装内 16 MB PSRAM、板载 16 MB SPI NOR flash 与板载 1 Gbit SPI NAND flash，满足图形界面、多媒体与资源缓存需求。显示方面配备 CO5300 驱动的 480 × 480 QSPI 方形触摸屏，触摸控制器为 CST9220 系列。
+ESP-Mosaico 主控采用乐鑫 ESP32-S31，支持 2.4 GHz Wi-Fi 6 (IEEE 802.11b/g/n/ax)、Bluetooth® 5.4 (LE + BR/EDR) 以及 IEEE 802.15.4 (Thread / Zigbee)。存储方面，整机配置封装内 16 MB PSRAM、板载 16 MB SPI NOR flash 与板载 1 Gbit SPI NAND flash，满足图形界面、多媒体与资源缓存需求。显示方面配备 CO5300 驱动的 480 × 480 QSPI 方形触摸屏，触摸控制器为 CST9220 系列。
 
 音频方面，ESP-Mosaico 集成 ES8311 编解码芯片、NS4150B D 类功放。电源系统兼容 USB Type-C 5 V 供电与 3.7 V / 65 mAh 锂电池供电，板载 TP4057 充电、BQ27220 电量计与 SAM8108 开关机控制；Type-C 接口与左右模块接口均支持电源输入与输出。此外，板载 USB 2.0 High-Speed OTG 接口可用于供电、调试与通信，并预留 UART 扩展能力与左右模块接口。
 
@@ -85,7 +85,7 @@ ESP-Mosaico 由 CoreBoard（核心板）和 BaseBoard（底板）组成。下文
      - 核心板，集成主控芯片、射频天线、电源管理、显示接口、音频编解码与传感器等。
    * - 1
      - ESP32-S31NRV16
-     - ESP32-S31 主控芯片，RISC-V 32 位双核，最高 320 MHz，芯片内封装 16 MB PSRAM；支持 2.4 GHz Wi-Fi 6、Bluetooth 5.4（LE + BR/EDR）与 IEEE 802.15.4。
+     - ESP32-S31 主控芯片，RISC-V 32 位双核，最高 320 MHz，芯片内封装 16 MB PSRAM；支持 2.4 GHz Wi-Fi 6、Bluetooth 5.4 (LE + BR/EDR) 与 IEEE 802.15.4。
    * - 2
      - KH-3216-A35 Ceramic Antenna（陶瓷天线）
      - 2.4 GHz 贴片陶瓷天线，用于 Wi-Fi 与 Bluetooth 射频收发。
@@ -97,7 +97,7 @@ ESP-Mosaico 由 CoreBoard（核心板）和 BaseBoard（底板）组成。下文
      - 降压 (DCDC) 转换芯片，将输入电源转换为系统 3.3 V。
    * - 5
      - BMM150
-     - 三轴地磁传感器（BMM150 #2），I2C 地址 0x11。
+     - 三轴地磁传感器 (BMM150 #2)，I2C 地址 0x11。
    * - 6
      - SY7088
      - 升压 (BOOST) 转换芯片，为需高于电池电压的电路供电。
@@ -133,7 +133,7 @@ ESP-Mosaico 由 CoreBoard（核心板）和 BaseBoard（底板）组成。下文
      - 低功耗单声道音频编解码芯片，I2C 地址 0x19，通过 I2S 与主控传输音频数据。
    * - 17
      - BMM150
-     - 三轴地磁传感器（BMM150 #3），I2C 地址 0x12。
+     - 三轴地磁传感器 (BMM150 #3)，I2C 地址 0x12。
    * - 18
      - BMI270
      - 六轴 IMU（加速度计 + 陀螺仪），I2C 地址 0x69。
@@ -142,7 +142,7 @@ ESP-Mosaico 由 CoreBoard（核心板）和 BaseBoard（底板）组成。下文
      - 16 MB (128 Mbit) SPI NOR flash，用于程序与数据存储。
    * - 20
      - GD5F1GM7UEYIGR
-     - 1 Gbit（128 MB）SPI NAND flash，用于大容量资源存储。
+     - 1 Gbit (128 MB) SPI NAND flash，用于大容量资源存储。
    * -
      - :strong:`BaseBoard（底板）`
      - 底板，集成扬声器、电池与左右 2 × 10P 模块接口，通过板对板连接座与核心板对接。
@@ -255,7 +255,11 @@ ESP-Mosaico 由 CoreBoard（核心板）和 BaseBoard（底板）组成。下文
 2. 电源说明
 
    Type-C 接口可为设备供电，内部电池的额定充电电流为 65 mA；当插入用电端设备时，Type-C 接口会自动切换为供电模式，最大输出 5 V / 500 mA，超出 1 A 时会自动断电，并会隔一段时间自动恢复。
-   左右两侧模块接口提供向外供电的 3.3 V 与 5 V 引脚（``3V`` / ``5V``），这两个电源仅在 GPIO60 置低时才会输出。``VIN`` 为向设备供电的接口，同时也会为设备内电池充电。
+   左右两侧模块接口提供向外供电的 3.3 V 与 5 V 引脚 (``3V`` / ``5V``)，这两个电源仅在 GPIO60 置低时才会输出。``VIN`` 为向设备供电的接口，同时也会为设备内电池充电。
+
+3. 出厂预烧录 eFuse
+
+   ESP-Mosaico 内置的 ESP32-S31 在出厂前已烧录部分不可逆 eFuse（包括 flash 供电电压选择、硬件版本号、设备唯一 HMAC 密钥与产测通过标记）。在启用安全启动 (Secure Boot)、flash 加密或自行烧录自定义 eFuse 前，请务必先查阅 :ref:`Pre-programmed-efuse_esp-mosaico-v1.0`，避免误用已被占用的 eFuse 块。
 
 软件设置
 ^^^^^^^^
@@ -286,7 +290,7 @@ ESP-Mosaico 由 CoreBoard（核心板）和 BaseBoard（底板）组成。下文
   - 首次烧录可能需要手动进入 ROM 下载模式。
   - 芯片复位时 USB 设备会短暂断开，IDF Monitor 通常会自动重连。
   - 若仅附加监视器而不希望复位应用，可使用 ``monitor --no-reset``。
-  - 相关配置项：``CONFIG_BSP_USB_CONSOLE``、 ``CONFIG_BSP_USB_CONSOLE_AUTO_INIT``、 ``CONFIG_BSP_USB_AUTO_DOWNLOAD``。
+  - 相关配置项：``CONFIG_BSP_USB_CONSOLE``、``CONFIG_BSP_USB_CONSOLE_AUTO_INIT``、``CONFIG_BSP_USB_AUTO_DOWNLOAD``。
 
 .. _Hardware-reference_esp-mosaico-v1.0:
 
@@ -473,7 +477,7 @@ MCU 与管脚分配
       * -
         - I2S_DOUT
         - GPIO40
-        - 音频数据输出（DAC）
+        - 音频数据输出 (DAC)
       * -
         - PA_CTRL
         - GPIO45
@@ -485,7 +489,7 @@ MCU 与管脚分配
       * -
         - I2S_DIN
         - GPIO52
-        - 音频数据输入（ADC）
+        - 音频数据输入 (ADC)
       * -
         - I2S_MCLK
         - GPIO54
@@ -502,35 +506,35 @@ MCU 与管脚分配
         - VCC_3V3_CTRL
         - GPIO60
         - 系统 3.3 V 电源控制
-      * - NAND Flash
+      * - NAND flash
         - NAND_CLK
         - GPIO20
-        - SPI NAND（SD_D0）
+        - SPI NAND (SD_D0)
       * -
         - NAND_D
         - GPIO21
-        - SPI NAND（SD_D1 / SIO0）
+        - SPI NAND (SD_D1 / SIO0)
       * -
         - NAND_Q
         - GPIO22
-        - SPI NAND（SD_D2 / SIO1）
+        - SPI NAND (SD_D2 / SIO1)
       * -
         - NAND_CS
         - GPIO23
-        - SPI NAND（SD_D3）
+        - SPI NAND (SD_D3)
       * -
         - NAND_HOLD
         - GPIO24
-        - SPI NAND（SD_CLK / SIO3）
+        - SPI NAND (SD_CLK / SIO3)
       * -
         - NAND_WP
         - GPIO25
-        - SPI NAND（SD_CMD / SIO2）
+        - SPI NAND (SD_CMD / SIO2)
 
 I2C 设备地址
 ------------
 
-共享 I2C 总线（``I2C0_SDA`` / ``I2C0_SCL``）上的 7-bit 地址如下。其中板载器件位于 CoreBoard / BaseBoard；**模块 EEPROM 位于外接模块上，不在主板上**，仅在对应模块插槽接入带 EEPROM 的模块时出现。
+共享 I2C 总线 (``I2C0_SDA`` / ``I2C0_SCL``) 上的 7 位地址如下。其中板载器件位于 CoreBoard / BaseBoard；**模块 EEPROM 位于外接模块上，不在主板上**，仅在对应模块插槽接入带 EEPROM 的模块时出现。
 
 .. list-table::
    :widths: 20 40 40
@@ -549,10 +553,10 @@ I2C 设备地址
      - ES8311
      - 板载音频编解码芯片
    * - 0x50
-     - 模块 EEPROM（Left）
+     - 模块 EEPROM (Left)
      - 位于左侧模块上，不在主板；由 GPIO14 低电平选通
    * - 0x51
-     - 模块 EEPROM（Right）
+     - 模块 EEPROM (Right)
      - 位于右侧模块上，不在主板；由 GPIO39 高电平选通
    * - 0x55
      - BQ27220
@@ -575,7 +579,7 @@ LCD 接口
    LCD 接口电路图（点击放大）
 
 - LCD 驱动芯片：CO5300，QSPI 接口，分辨率 480 × 480。
-- 触摸控制器：CST9220 系列，I2C 接口（``TP_SCL`` / ``TP_SDA`` / ``TP_RST`` / ``TP_INT``）。
+- 触摸控制器：CST9220 系列，I2C 接口 (``TP_SCL`` / ``TP_SDA`` / ``TP_RST`` / ``TP_INT``)。
 
 振动马达接口
 ------------
@@ -603,14 +607,14 @@ ESP-Mosaico 提供左右两个模块插槽，BSP 通过 EEPROM 地址选择完�
    * - 插槽
      - EEPROM 地址
      - 说明
-   * - Left（``H2``）
+   * - Left (``H2``)
      - 0x50
      - 地址选择 GPIO14，低电平
-   * - Right（``H1``）
+   * - Right (``H1``)
      - 0x51
      - 地址选择 GPIO39，高电平；相对左侧旋转 180° 安装
 
-左侧模块插槽（``H2``）引脚
+左侧模块插槽 (``H2``) 引脚
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_static/esp-mosaico/esp-mosaico-expansion-interface-left.png
@@ -648,10 +652,10 @@ ESP-Mosaico 提供左右两个模块插槽，BSP 通过 EEPROM 地址选择完�
      - GPIO15
      - TOUCH
    * - 13
-     - USJ_DN（GPIO33）
+     - USJ_DN (GPIO33)
      - USB Serial/JTAG D-
    * - 15
-     - USJ_DP（GPIO34）
+     - USJ_DP (GPIO34)
      - USB Serial/JTAG D+
    * - 17
      - 5V_IN
@@ -690,7 +694,7 @@ ESP-Mosaico 提供左右两个模块插槽，BSP 通过 EEPROM 地址选择完�
      - GPIO53
      - ADC
 
-右侧模块插槽（``H1``）引脚
+右侧模块插槽 (``H1``) 引脚
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_static/esp-mosaico/esp-mosaico-expansion-interface-right.png
@@ -728,10 +732,10 @@ ESP-Mosaico 提供左右两个模块插槽，BSP 通过 EEPROM 地址选择完�
      - GPIO38
      - COMP
    * - 13
-     - RX0（GPIO59）
+     - RX0 (GPIO59)
      - UART RX
    * - 15
-     - TX0（GPIO58）
+     - TX0 (GPIO58)
      - UART TX
    * - 17
      - 5V_IN
@@ -772,16 +776,116 @@ ESP-Mosaico 提供左右两个模块插槽，BSP 通过 EEPROM 地址选择完�
 
 .. important::
 
-  表中带 ``*`` 的 **5** 个引脚与板载音频 codec 的 I2S 总线复用： ``GPIO49（I2S_WS）`` 、 ``GPIO52（I2S_DIN）`` 、 ``GPIO54（I2S_MCLK）`` 、 ``GPIO37（I2S_BCK）`` 、 ``GPIO40（I2S_DOUT）`` 。这些引脚 **仅在不需要 codec 功能时才可占用**；若应用仍使用板载 ES8311 / 扬声器 / 麦克风音频通路，请勿将这些引脚用于模块扩展。
+  表中带 ``*`` 的 **5** 个引脚与板载音频 codec 的 I2S 总线复用：``GPIO49 (I2S_WS)``、``GPIO52 (I2S_DIN)``、``GPIO54 (I2S_MCLK)``、``GPIO37 (I2S_BCK)``、``GPIO40 (I2S_DOUT)``。这些引脚 **仅在不需要 codec 功能时才可占用**；若应用仍使用板载 ES8311 / 扬声器 / 麦克风音频通路，请勿将这些引脚用于模块扩展。
 
 .. note::
 
   左侧摄像头模块占用 DVP 管脚时，会复用 GPIO14（原 EEPROM 地址选择脚）作为 DVP D4，并暂停该插槽的 EEPROM 访问，直到释放摄像头资源。摄像头模块与多功能交互模块的完整说明见 :doc:`user_guide_camera` 与 :doc:`user_guide_interact`。
 
+.. _Pre-programmed-efuse_esp-mosaico-v1.0:
+
+出厂预烧录 eFuse
+----------------
+
+ESP-Mosaico 内置的 ESP32-S31 在出厂前已烧录部分不可逆 eFuse 字段，用于固定板载 flash 供电电压、标识主板硬件版本、支持出厂应用身份认证以及记录产线测试状态。下表汇总了这些预烧录 eFuse 的物理块、字段定义与保护状态。
+
+.. note::
+
+  早期 V1.0 工程样板可能尚未烧录全部出厂 eFuse 字段（例如 ``USER_DATA_HW_VERSION`` 可能读出 ``0x0000``），具体请以实际使用 ``espefuse summary`` 回读到的结果为准。
+
+.. container:: wide-table-scroll
+
+   .. list-table:: ESP-Mosaico 出厂预烧录 eFuse
+      :header-rows: 1
+      :widths: 16 30 26 8 20
+
+      * - 用途
+        - 物理块 / 字段
+        - 烧录值 / 配置
+        - 读保护
+        - 写保护
+      * - flash 供电电压选择
+        - ``BLOCK0``：``PMU_FLASH_POWER_SEL``、``PMU_FLASH_POWER_SEL_EN``
+        - 均为 ``1`` (``0x1``)，固定 flash 供电为 3.3 V
+        - 可读
+        - 无
+      * - 硬件版本号
+        - ``BLOCK3`` (``BLOCK_USR_DATA``)，第 0～15 位（自定义字段 ``USER_DATA.HW_VERSION``，``espefuse`` 字段名 ``USER_DATA_HW_VERSION``）
+        - 16 位无符号小端整数：``(major << 8) | minor``；V1.0 为 ``0x0100``，V1.2 为 ``0x0102``，``0x0000`` 表示未烧录
+        - 可读
+        - 整块
+      * - 设备唯一 HMAC 密钥
+        - ``BLOCK5`` (``BLOCK_KEY1``)，256 位
+        - 32 字节设备唯一随机密钥；``KEY_PURPOSE_1`` = ``HMAC_UP``
+        - 不可读
+        - 整块
+      * - 产测通过标记
+        - ``BLOCK8`` (``BLOCK_KEY4``)，第 0 位（自定义字段 ``KEY4.FACTORY_TEST_PASSED``，``espefuse`` 字段名 ``KEY4_FACTORY_TEST_PASSED``）
+        - 第 0 位为 ``1``，其余位为 ``0``；``KEY_PURPOSE_4`` 保持为 ``USER``
+        - 可读
+        - 整块（含 ``KEY_PURPOSE_4``）
+
+.. note::
+
+  eFuse 位均为一次性可编程 (OTP)：一旦烧录即永久生效，不可恢复为 0。上表“写保护”指禁止对该块进一步烧录新的位。详细信息请参考 `eFuse 管理器 <https://docs.espressif.com/projects/esp-idf/zh_CN/latest/esp32s31/api-reference/system/efuse.html>`__ 文档。
+
+.. warning::
+
+  配置安全启动 (Secure Boot)、flash 加密或烧录自定义密钥时，**切勿使用已被出厂占用的 BLOCK5 (BLOCK_KEY1) 和 BLOCK8 (BLOCK_KEY4)**。建议选用 ``BLOCK6`` (``BLOCK_KEY2``) 或 ``BLOCK7`` (``BLOCK_KEY3``)。
+
+各预烧录块补充说明：
+
+- **BLOCK0** （flash 供电电压）：已固定为 3.3 V（匹配板载 SPI NOR flash），无需额外配置，不受外部 strapping 电平影响。
+- **BLOCK3** （硬件版本号）：供固件与 BSP 在运行时识别硬件版本。因该块采用 RS 编码，出厂写入后无法再追加自定义数据（如序列号、自定义 MAC）。
+- **BLOCK5** （HMAC 密钥）：用于出厂固件的 HMAC 云端身份认证，已开启读保护与写保护，明文密钥不可读出。
+- **BLOCK8** （产测标记）：虽仅使用 1 位，但因 RS 编码且数据块与 ``KEY_PURPOSE_4`` 均已写保护，整块已永久锁定。
+
+自定义 eFuse 表
+^^^^^^^^^^^^^^^
+
+提供两份自定义 eFuse CSV 表附件，可用于主机端 ``espefuse`` 查询或固件端解析自定义字段：
+
+- :download:`esp_efuse_custom_table_hw_version.csv <../../_static/esp-mosaico/esp_efuse_custom_table_hw_version.csv>`——仅含 ``USER_DATA.HW_VERSION``，适用于 ESP-IDF ``CONFIG_EFUSE_CUSTOM_TABLE`` 配置或快速查询硬件版本。
+- :download:`esp_efuse_custom_table.csv <../../_static/esp-mosaico/esp_efuse_custom_table.csv>`——同时含 ``USER_DATA.HW_VERSION`` 与 ``KEY4.FACTORY_TEST_PASSED``，适用于完整核对全部出厂预烧录字段。
+
+.. note::
+
+  内置字段（``PMU_FLASH_POWER_SEL``、``PMU_FLASH_POWER_SEL_EN``、``BLOCK_USR_DATA``、``BLOCK_KEY1``、``KEY_PURPOSE_1``、``BLOCK_KEY4``、``KEY_PURPOSE_4``）已由 ``espefuse`` 原生支持，无需在 CSV 中重复定义。
+
+查看命令
+^^^^^^^^
+
+``espefuse summary`` 为只读操作，不会修改任何 eFuse 位。请将 ``<PORT>`` 替换为实际串口路径（如 Linux ``/dev/ttyACM0``、Windows ``COM5``）。
+
+仅查看硬件版本号：
+
+.. code-block:: bash
+
+   espefuse --chip esp32s31 --port <PORT> \
+       --extend-efuse-table esp_efuse_custom_table_hw_version.csv \
+       summary USER_DATA_HW_VERSION
+
+查看全部出厂预烧录 eFuse：
+
+.. code-block:: bash
+
+   espefuse --chip esp32s31 --port <PORT> \
+       --extend-efuse-table esp_efuse_custom_table.csv \
+       summary \
+       PMU_FLASH_POWER_SEL PMU_FLASH_POWER_SEL_EN \
+       USER_DATA_HW_VERSION BLOCK_USR_DATA \
+       BLOCK_KEY1 KEY_PURPOSE_1 \
+       KEY4_FACTORY_TEST_PASSED BLOCK_KEY4 KEY_PURPOSE_4
+
+.. note::
+
+  - ``USER_DATA_HW_VERSION`` 为 16 位无符号整数：``major = raw >> 8``，``minor = raw & 0xFF``。例如 V1.0 返回 ``0x0100``；原始块 ``BLOCK_USR_DATA`` 因小端存储，起始两字节显示为 ``00 01``。
+  - 在固件中读取硬件版本：启用 ``CONFIG_EFUSE_CUSTOM_TABLE`` 并指定 ``esp_efuse_custom_table_hw_version.csv``，调用 ``esp_efuse_read_field_blob(ESP_EFUSE_USER_DATA_HW_VERSION, &version, 16)``。
+
 硬件版本
 ========
 
-- **V1.0** （本文档）：初版硬件。板载器件与外扩模块共用一路 I2C；板载程序可控橙色 LED；Codec 电源域可由 GPIO 独立控制；屏幕 ``LCD_RST`` 为 GPIO42、``LCD_SCL`` 为 GPIO44；充电指示灯在充电时亮红灯、充满时亮绿灯。
+- **V1.0（本文档）**：初版硬件。板载器件与外扩模块共用一路 I2C；板载程序可控橙色 LED；Codec 电源域可由 GPIO 独立控制；屏幕 ``LCD_RST`` 为 GPIO42、``LCD_SCL`` 为 GPIO44；充电指示灯在充电时亮红灯、充满时亮绿灯。
 - **V1.2**：屏幕 ``LCD_RST`` 与 ``LCD_SCL`` 互换；充电指示灯改为充电时亮橙灯、充满时亮白灯；取消程序可控 LED 与 3.3 V 电源指示灯；取消 Codec 电源域独立控制；对内 I2C0 与对外 I2C1 拆分；对外 3.3 V 改由独立 DCDC 供电。请参阅 :doc:`user_guide`。
 
 .. _Related-documents_esp-mosaico-v1.0:
@@ -793,6 +897,7 @@ ESP-Mosaico 提供左右两个模块插槽，BSP 通过 EEPROM 地址选择完�
 -  `ESP-Mosaico BaseBoard V1.0 原理图`_ (PDF)
 -  `2.16 寸 480 × 480 QSPI AMOLED 屏幕规格书`_ (PDF)
 -  `ESP32-S31 系列芯片技术规格书`_ (HTML)
+-  `ESP32-S31 eFuse 管理器`_ (HTML)
 -  :doc:`摄像头模块用户指南 <user_guide_camera>`
 -  :doc:`多功能交互模块用户指南 <user_guide_interact>`
 -  `ESP-Mosaico 使用指南`_ (HTML)
@@ -803,6 +908,7 @@ ESP-Mosaico 提供左右两个模块插槽，BSP 通过 EEPROM 地址选择完�
 .. _ESP-Mosaico BaseBoard V1.0 原理图: https://dl.espressif.com/AE/Mosaico/SCH_SCH_ESP-Mosaico_BaseBoard_A_V1_0_2026-09-20.pdf
 .. _2.16 寸 480 × 480 QSPI AMOLED 屏幕规格书: https://dl.espressif.com/AE/H0216F002AMT004-1%20V1%E8%A7%84%E6%A0%BC%E4%B9%A62.16%E5%AF%B8%20480X480%20QSPI%20MIPI%20%20AMOLED.pdf
 .. _ESP32-S31 系列芯片技术规格书: https://documentation.espressif.com/esp32-s31_datasheet_cn.html
+.. _ESP32-S31 eFuse 管理器: https://docs.espressif.com/projects/esp-idf/zh_CN/latest/esp32s31/api-reference/system/efuse.html
 .. _ESP-Mosaico 使用指南: https://mosaico.espressif.com/zh/guide/
 .. _ESP-Mosaico 固件更新: https://mosaico.espressif.com/zh/firmware-update/
 .. _ESP-Claw: https://esp-claw.com/zh-cn/

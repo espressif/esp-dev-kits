@@ -4,11 +4,11 @@ ESP-Mosaico 多功能交互模块
 
 :link_to_translation:`en:[English]`
 
-本指南介绍 ESP-Mosaico **多功能交互模块** （Interaction Module）的硬件接口、安装方式与软件使用要点。该模块通过左右 ``2 × 10P`` 模块插槽接入，提供环境光、人体感应、红外发射、RGB LED 与按键 / 触摸输入。
+本指南介绍 ESP-Mosaico **多功能交互模块** (Interaction Module) 的硬件接口、安装方式与软件使用要点。该模块通过左右 ``2 × 10P`` 模块插槽接入，提供环境光、人体感应、红外发射、RGB LED 与按键 / 触摸输入。
 
 .. note::
 
-  多功能交互模块可插入左侧（``H2``，EEPROM 0x50）或右侧（``H1``，EEPROM 0x51）插槽。右侧插槽相对左侧旋转 180° 安装。主板版本请参阅 :doc:`user_guide` 或 :doc:`user_guide_v1.0`。
+  多功能交互模块可插入左侧 (``H2``, EEPROM 0x50) 或右侧 (``H1``, EEPROM 0x51) 插槽。右侧插槽相对左侧旋转 180° 安装。主板版本请参阅 :doc:`user_guide` 或 :doc:`user_guide_v1.0`。
 
 模块集成 GL5506 光敏电阻、AS312 人体感应、经 AO3400A 驱动的红外发射管、6 颗 WS2812（顶部 4 颗、按键下方 2 颗），以及两路可配置为机械按键或电容触摸的焊盘。板载 AT24C02 用于插槽发现，板型为 0x16。
 
@@ -153,14 +153,14 @@ ESP-Mosaico 通过 EEPROM 地址区分左右插槽：
    * - 插槽
      - EEPROM 地址
      - 说明
-   * - Left（``H2``）
+   * - Left (``H2``)
      - 0x50
      - 地址选择 GPIO14，低电平
-   * - Right（``H1``）
+   * - Right (``H1``)
      - 0x51
      - 地址选择 GPIO39，高电平；相对左侧旋转 180° 安装
 
-模块 I2C 使用扩展接口 SDA / SCL（GPIO0 / GPIO1）。CoreBoard **V1.2** 上该总线为对外 I2C1；**V1.0** 上与板载器件共享同一路 I2C。
+模块 I2C 使用扩展接口 SDA / SCL (GPIO0 / GPIO1)。CoreBoard **V1.2** 上该总线为对外 I2C1；**V1.0** 上与板载器件共享同一路 I2C。
 
 左右插槽管脚
 ------------
@@ -182,7 +182,7 @@ ESP-Mosaico 通过 EEPROM 地址区分左右插槽：
    * - IR
      - GPIO48
      - GPIO47
-     - 红外发射驱动（AO3400A）
+     - 红外发射驱动 (AO3400A)
    * - KEY_L / Touch
      - GPIO13
      - GPIO11
@@ -248,7 +248,7 @@ AS312 输出运动检测电平。检测到人体活动时，界面对应状态�
 红外发射 (IR)
 ^^^^^^^^^^^^^
 
-红外 LED 经 AO3400A 驱动，发送 NEC 红外码（8-bit 地址与命令），载波 38 kHz。
+红外 LED 经 AO3400A 驱动，发送 NEC 红外码（8 位地址与命令），载波 38 kHz。
 
 WS2812
 ^^^^^^
