@@ -1,0 +1,3 @@
+# field_name,             efuse_block, bit_start, bit_count, comment
+USER_DATA.HW_VERSION,     EFUSE_BLK3,   0,         16,        ESP-Mosaico hardware version: major << 8 | minor
+KEY4.FACTORY_TEST_PASSED, EFUSE_BLK8,   0,         1,         ESP-Mosaico factory test passed marker; reserves the entire BLOCK_KEY4
