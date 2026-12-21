@@ -18,7 +18,7 @@ The development board has a variety of variants to choose from, as shown in the 
      - PSRAM
      - Antenna
    * - ESP32-S3-DevKitC-1-N32R16V
-     - ESP32-S3-WROOM-2-N32R16V
+     - ESP32-S3-WROOM-2
      - 32 MB
      - 16 MB
      - PCB on-board antenna
@@ -33,22 +33,22 @@ The development board has a variety of variants to choose from, as shown in the 
      - 8 MB
      - External antenna connector
    * - ESP32-S3-DevKitC-1-N8 (EOL)
-     - ESP32-S3-WROOM-1-N8
+     - ESP32-S3-WROOM-1
      - 8 MB
      - ---
      - PCB on-board antenna
    * - ESP32-S3-DevKitC-1-N8R2 (EOL)
-     - ESP32-S3-WROOM-1-N8R2
+     - ESP32-S3-WROOM-1
      - 8 MB
      - 2 MB
      - PCB on-board antenna
    * - ESP32-S3-DevKitC-1U-N8 (EOL)
-     - ESP32-S3-WROOM-1U-N8
+     - ESP32-S3-WROOM-1U
      - 8 MB
      - ---
      - External antenna connector
    * - ESP32-S3-DevKitC-1U-N8R2 (EOL)
-     - ESP32-S3-WROOM-1U-N8R2
+     - ESP32-S3-WROOM-1U
      - 8 MB
      - 2 MB
      - External antenna connector

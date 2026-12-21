@@ -61,13 +61,13 @@ ESP32-S3-DevKitC-1 是一款入门级开发板，搭载 Wi-Fi + Bluetooth® LE �
    * - Pin Headers（排针）
      - 所有可用 GPIO 管脚（除 flash 的 SPI 总线）均已引出至开发板的排针。请查看 :ref:`user-guide-s3-devkitc-1-v1-header-blocks` 获取更多信息。
    * - USB-to-UART Port（USB 转 UART 接口）
-     - Micro-USB 接口，可用作开发板的供电接口，可烧录固件至芯片，也可作为通信接口，通过板载 USB 转 UART 桥接器与芯片通信。
+     - Micro-B 接口，可用作开发板的供电接口，可烧录固件至芯片，也可作为通信接口，通过板载 USB 转 UART 桥接器与芯片通信。
    * - Boot Button（Boot 键）
      - 下载按键。按住 **Boot** 键的同时按一下 **Reset** 键进入“固件下载”模式，通过串口下载固件。
    * - Reset Button（Reset 键）
      - 复位按键。
    * - ESP32-S3 USB Port（ESP32-S3 USB 接口）
-     - ESP32-S3 USB OTG 接口，支持全速 USB 1.1 标准。ESP32-S3 USB 接口可用作开发板的供电接口，可烧录固件至芯片，可通过 USB 协议与芯片通信，也可用于 JTAG 调试。
+     - Micro-B 接口，默认连接内部 USB-Serial-JTAG，符合全速 USB 1.1（12 Mbps），可用于开发板供电、固件烧录、串口通信、日志监测和 JTAG 调试。软件将内部 PHY 切换到 USB OTG 后，该口可作为 USB OTG 使用。该 USB 口的 VBUS 只用于给开发板供电，不能向外设输出 5 V。在 Device 模式下直接接到电脑即可；在 Host 模式下需要 OTG 转接线，并由外部给所连接的 USB 外设（如键盘、U 盘）提供 5 V。
    * - USB-to-UART Bridge（USB 转 UART 桥接器）
      - 单芯片 USB 至 UART 桥接器，可提供高达 3 Mbps 的传输速率。
    * - RGB LED
