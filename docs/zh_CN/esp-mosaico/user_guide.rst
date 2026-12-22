@@ -132,11 +132,11 @@ ESP-Mosaico 由 CoreBoard（核心板）和 BaseBoard（底板）组成。下文
      - BMI270
      - 六轴 IMU（加速度计 + 陀螺仪），I2C 地址 0x69。
    * - 17
-     - GD25Q128EWIGR
-     - 16 MB (128 Mbit) SPI NOR flash，用于程序与数据存储。
+     - XM25UH128DWIQT / GD25Q128EWIGR
+     - 128 Mbit (16 MB) SPI NOR flash，用于程序与数据存储。不同批次可能搭载上述任一型号，容量与接口相同。
    * - 18
-     - GD5F1GM7UEYIGR
-     - 1 Gbit (128 MB) SPI NAND flash，用于大容量资源存储。
+     - ZB35Q01CYIG / GD5F1GM7UEYIGR
+     - 1 Gbit (128 MB) SPI NAND flash，用于大容量资源存储。不同批次可能搭载上述任一型号，容量与接口相同。
    * -
      - :strong:`BaseBoard（底板）`
      - 底板，集成扬声器、电池、对外 3.3 V 降压电路与左右 2 × 10P 模块接口，通过板对板连接座与核心板对接。
@@ -306,6 +306,8 @@ ESP-Mosaico 由 CoreBoard（核心板）和 BaseBoard（底板）组成。下文
 如批量购买，开发板将以大纸板箱包装。
 
 批量订单请前往 https://www.espressif.com/zh-hans/contact-us/sales-questions。
+
+ESP-Mosaico Coreboard PCBA 支持单独采购，适用于产品集成及二次开发等场景。如有批量采购需求，请访问 https://www.espressif.com/zh-hans/contact-us/sales-questions。
 
 .. _Hardware-reference_esp-mosaico-v1.2:
 
