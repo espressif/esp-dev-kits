@@ -139,7 +139,7 @@ ESP-Mosaico 由 CoreBoard（核心板）和 BaseBoard（底板）组成。下文
      - 六轴 IMU（加速度计 + 陀螺仪），I2C 地址 0x69。
    * - 19
      - GD25Q128EWIGR
-     - 16 MB (128 Mbit) SPI NOR flash，用于程序与数据存储。
+     - 128 Mbit (16 MB) SPI NOR flash，用于程序与数据存储。
    * - 20
      - GD5F1GM7UEYIGR
      - 1 Gbit (128 MB) SPI NAND flash，用于大容量资源存储。

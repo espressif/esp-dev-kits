@@ -139,7 +139,7 @@ The following describes the main components on the front PCB in clockwise order.
      - 6-axis IMU (accelerometer + gyroscope), I2C address 0x69.
    * - 19
      - GD25Q128EWIGR
-     - 16 MB (128 Mbit) SPI NOR flash for program and data storage.
+     - 128 Mbit (16 MB) SPI NOR flash for program and data storage.
    * - 20
      - GD5F1GM7UEYIGR
      - 1 Gbit (128 MB) SPI NAND flash for large-capacity asset storage.

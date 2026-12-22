@@ -132,11 +132,11 @@ The following describes the main components on the front PCB in clockwise order.
      - BMI270
      - 6-axis IMU (accelerometer + gyroscope), I2C address 0x69.
    * - 17
-     - GD25Q128EWIGR
-     - 16 MB (128 Mbit) SPI NOR flash for program and data storage.
+     - XM25UH128DWIQT / GD25Q128EWIGR
+     - 128 Mbit (16 MB) SPI NOR flash for program and data storage. A given batch may use either part; capacity and interface are the same.
    * - 18
-     - GD5F1GM7UEYIGR
-     - 1 Gbit (128 MB) SPI NAND flash for large-capacity asset storage.
+     - ZB35Q01CYIG / GD5F1GM7UEYIGR
+     - 1 Gbit (128 MB) SPI NAND flash for large-capacity asset storage. A given batch may use either part; capacity and interface are the same.
    * -
      - :strong:`BaseBoard`
      - Base board integrating the speaker, battery, external 3.3 V buck, and left/right 2 × 10P module headers, mated to the CoreBoard through a board-to-board connector.
@@ -306,6 +306,8 @@ Wholesale Orders
 If you order in bulk, the boards come in large cardboard boxes.
 
 For wholesale orders, please go to https://www.espressif.com/en/contact-us/sales-questions.
+
+The ESP-Mosaico Coreboard PCBA is available for separate purchase and is suitable for product integration and custom development. For bulk purchase inquiries, please visit https://www.espressif.com/en/contact-us/sales-questions.
 
 .. _Hardware-reference_esp-mosaico-v1.2_en:
 
