@@ -440,7 +440,7 @@ Related Documents
 
 .. _ESP32-P4 Series Datasheet: https://documentation.espressif.com/esp32-p4_datasheet_en.pdf
 .. _ESP32-C5-MINI-1 & ESP32-C5-MINI-1U Datasheet: https://documentation.espressif.com/esp32-c5-mini-1_mini-1u_datasheet_en.pdf
-.. _ESP32-P4X-C5-Function-EV-Board Schematics: https://dl.espressif.com/schematics/ESP32_P4X_C5_Function_EV_board-2.0-schematics.pdf
+.. _ESP32-P4X-C5-Function-EV-Board Schematics: https://dl.espressif.com/schematics/ESP32_P4X_C5_Function_EV_board-2.2-schematics.pdf
 .. _ESP32-P4X-C5-Function-EV-Board PCB Layout: https://dl.espressif.com/schematics/ESP32_P4X_C5_Function_EV_board-2.0-pcb-layout.pdf
 .. _ESP32-P4X-C5-Function-EV-Board Dimensions: https://dl.espressif.com/schematics/ESP32_P4X_C5_Function_EV_board-2.0-dimensions.pdf
 .. _ESP32-P4X-C5-Function-EV-Board Dimensions Source File: https://dl.espressif.com/schematics/ESP32_P4X_C5_Function_EV_board-2.0-dimensions.dxf
