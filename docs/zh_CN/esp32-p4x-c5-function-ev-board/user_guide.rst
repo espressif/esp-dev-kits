@@ -440,7 +440,7 @@ J1
 
 .. _ESP32-P4 系列芯片技术规格书: https://documentation.espressif.com/esp32-p4_datasheet_cn.pdf
 .. _ESP32-C5-MINI-1 & ESP32-C5-MINI-1U 技术规格书: https://documentation.espressif.com/esp32-c5-mini-1_mini-1u_datasheet_cn.pdf
-.. _ESP32-P4X-C5-Function-EV-Board 原理图: https://dl.espressif.com/schematics/ESP32_P4X_C5_Function_EV_board-2.0-schematics.pdf
+.. _ESP32-P4X-C5-Function-EV-Board 原理图: https://dl.espressif.com/schematics/ESP32_P4X_C5_Function_EV_board-2.2-schematics.pdf
 .. _ESP32-P4X-C5-Function-EV-Board PCB 布局图: https://dl.espressif.com/schematics/ESP32_P4X_C5_Function_EV_board-2.0-pcb-layout.pdf
 .. _ESP32-P4X-C5-Function-EV-Board 尺寸图: https://dl.espressif.com/schematics/ESP32_P4X_C5_Function_EV_board-2.0-dimensions.pdf
 .. _ESP32-P4X-C5-Function-EV-Board 尺寸图源文件: https://dl.espressif.com/schematics/ESP32_P4X_C5_Function_EV_board-2.0-dimensions.dxf
