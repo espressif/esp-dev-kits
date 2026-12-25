@@ -23,7 +23,7 @@ The development board has a variety of variants to choose from, as shown in the 
      - ---
      - PCB on-board antenna
    * - ESP8684-DevKitM-1-H4 (NRND)
-     - ESP8684-MINI-1/1U
+     - ESP8684-MINI-1
      - 4 MB
      - ---
      - ---

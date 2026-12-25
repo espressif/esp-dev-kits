@@ -17,8 +17,8 @@
      - Flash
      - PSRAM
      - 天线
-   * - ESP-Mosaico
+   * - ESP-Mosaico 教育套装（样品）
      - ---
-     - 16 MB
-     - 16 MB
+     - ---
+     - ---
      - PCB 板载天线

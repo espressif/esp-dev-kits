@@ -18,7 +18,7 @@
      - PSRAM
      - 天线
    * - ESP32-S3-LCD-EV-Board
-     - ESP32-S3-WROOM-1-N16R16V
+     - ESP32-S3-WROOM-1
      - 16 MB
      - 16 MB
      - ---
