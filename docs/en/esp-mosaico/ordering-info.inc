@@ -17,8 +17,8 @@ The development board is available in the variant listed in the table below.
      - Flash
      - PSRAM
      - Antenna
-   * - ESP-Mosaico 教育套装 (Sample)
+   * - ESP-Mosaico
      - ---
-     - ---
-     - ---
+     - 16 MB
+     - 16 MB
      - PCB on-board antenna
