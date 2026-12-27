@@ -117,6 +117,10 @@ esp_err_t bsp_camera_set_orientation(bsp_camera_t *camera, bool horizontal_mirro
  */
 esp_err_t bsp_camera_stop(bsp_camera_t *camera);
 
+/** Stop streaming and release capture buffers. The next start allocates them again.
+ * Return all dequeued frames before calling. */
+esp_err_t bsp_camera_release_capture_buffers(bsp_camera_t *camera);
+
 /**
  * @brief Dequeue one captured frame.
  *

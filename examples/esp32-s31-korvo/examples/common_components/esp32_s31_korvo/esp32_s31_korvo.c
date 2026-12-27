@@ -646,6 +646,11 @@ static esp_err_t bsp_camera_video_init(bsp_camera_t *camera)
              camera->format.bytesperline,
              camera->format.sizeimage);
 
+    return ESP_OK;
+}
+
+static esp_err_t bsp_camera_prepare_buffers(bsp_camera_t *camera)
+{
     struct v4l2_requestbuffers req = {
         .count = BSP_CAMERA_BUFFER_COUNT,
         .type = V4L2_BUF_TYPE_VIDEO_CAPTURE,
@@ -699,6 +704,9 @@ esp_err_t bsp_camera_open(const bsp_camera_config_t *config, bsp_camera_t **ret_
     esp_err_t ret = bsp_camera_video_init(camera);
     ESP_GOTO_ON_ERROR(ret, error, TAG, "esp-video camera init failed");
 
+    ret = bsp_camera_prepare_buffers(camera);
+    ESP_GOTO_ON_ERROR(ret, error, TAG, "esp-video buffer setup failed");
+
     *ret_camera = camera;
     return ESP_OK;
 
@@ -712,6 +720,14 @@ esp_err_t bsp_camera_start(bsp_camera_t *camera)
     ESP_RETURN_ON_FALSE(camera, ESP_ERR_INVALID_ARG, TAG, "camera handle is null");
     if (camera->started) {
         return ESP_OK;
+    }
+
+    if (!camera->video_buffer[0]) {
+        esp_err_t err = bsp_camera_prepare_buffers(camera);
+        if (err != ESP_OK) {
+            (void)bsp_camera_release_capture_buffers(camera);
+            return err;
+        }
     }
 
     int type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
@@ -779,6 +795,28 @@ esp_err_t bsp_camera_stop(bsp_camera_t *camera)
     return ESP_OK;
 }
 
+static void bsp_camera_unmap_buffers(bsp_camera_t *camera)
+{
+    for (int i = 0; i < BSP_CAMERA_BUFFER_COUNT; i++) {
+        if (camera->video_buffer[i]) {
+            (void)munmap(camera->video_buffer[i], camera->video_buffer_length[i]);
+            camera->video_buffer[i] = NULL;
+        }
+    }
+}
+
+esp_err_t bsp_camera_release_capture_buffers(bsp_camera_t *camera)
+{
+    ESP_RETURN_ON_ERROR(bsp_camera_stop(camera), TAG, "cannot release camera buffers");
+    bsp_camera_unmap_buffers(camera);
+    struct v4l2_requestbuffers req = {
+        .count = 0,
+        .type = V4L2_BUF_TYPE_VIDEO_CAPTURE,
+        .memory = V4L2_MEMORY_MMAP,
+    };
+    return bsp_camera_video_ioctl(camera->video_fd, VIDIOC_REQBUFS, &req, "release REQBUFS");
+}
+
 esp_err_t bsp_camera_get_frame(bsp_camera_t *camera, bsp_camera_frame_t *frame)
 {
     ESP_RETURN_ON_FALSE(camera && frame, ESP_ERR_INVALID_ARG, TAG, "invalid get frame argument");
@@ -835,12 +873,7 @@ esp_err_t bsp_camera_close(bsp_camera_t *camera)
         (void)bsp_camera_stop(camera);
     }
 
-    for (int i = 0; i < BSP_CAMERA_BUFFER_COUNT; i++) {
-        if (camera->video_buffer[i]) {
-            (void)munmap(camera->video_buffer[i], camera->video_buffer_length[i]);
-            camera->video_buffer[i] = NULL;
-        }
-    }
+    bsp_camera_unmap_buffers(camera);
     if (camera->video_fd >= 0) {
         (void)close(camera->video_fd);
         camera->video_fd = -1;
