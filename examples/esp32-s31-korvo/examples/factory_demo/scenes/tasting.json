@@ -1,0 +1,45 @@
+{
+  "screen": "tasting",
+  "w": 800,
+  "h": 480,
+  "screen_bg": "#0F0C0B",
+  "swipe": true,
+  "swipe_target": true,
+  "font": "../assets/gsp/Montserrat-Medium.ttf",
+  "default_font_size": 14,
+  "font_charset": "",
+  "objects": [
+    {"type": "image", "x": 0, "y": 0, "w": 800, "h": 240, "image": "../assets/gsp/bg-tasting-top.png", "codec": "jpeg", "quality": 88, "dither": true},
+    {"type": "image", "x": 0, "y": 240, "w": 800, "h": 240, "image": "../assets/gsp/bg-tasting-bottom.png", "codec": "jpeg", "quality": 88, "dither": true},
+
+    {"type": "image", "x": 28, "y": 18, "w": 34, "h": 34, "image": "../assets/gsp/bean-mark.svg"},
+    {"type": "label", "x": 72, "y": 16, "w": 320, "h": 36, "text": "Tasting Notes", "font_size": 24, "fg_color": "#FAF0E4", "font": "../assets/gsp/LiberationSerif-Regular.ttf"},
+    {"type": "button", "x": 574, "y": 18, "w": 96, "h": 36, "text": "Flip All", "font_size": 14, "radius": 10, "bg_color": "#241915", "fg_color": "#E8B07B", "border_color": "#82573E", "border_width": 1, "callback": "flip_all"},
+    {"type": "button", "x": 680, "y": 18, "w": 92, "h": 36, "text": "Factory", "font_size": 14, "radius": 10, "bg_color": "#241915", "fg_color": "#FAF0E4", "border_color": "#6E4A36", "border_width": 1, "callback": "factory"},
+
+    {"type": "flip_card", "name": "card_origin", "x": 58, "y": 68, "w": 196, "h": 234, "front": "../assets/gsp/card-origin-front.jpg", "back": "../assets/gsp/card-origin-back.jpg", "depth": 80, "period_ms": 540, "runtime_style": true},
+    {"type": "flip_card", "name": "card_roast", "x": 302, "y": 68, "w": 196, "h": 234, "front": "../assets/gsp/card-roast-front.jpg", "back": "../assets/gsp/card-roast-back.jpg", "depth": 80, "period_ms": 540, "runtime_style": true},
+    {"type": "flip_card", "name": "card_latte", "x": 546, "y": 68, "w": 196, "h": 234, "front": "../assets/gsp/card-latte-front.jpg", "back": "../assets/gsp/card-latte-back.jpg", "depth": 80, "period_ms": 540, "runtime_style": true},
+
+    {"type": "image", "name": "roast_clip", "x": 58, "y": 324, "w": 256, "h": 112, "image": "../assets/gsp/roast-live.mp4", "animation_codec": "hardware_jpeg", "quality": 74, "video_loop_count": 0},
+    {"type": "rect", "x": 58, "y": 324, "w": 256, "h": 112, "bg_color": "#000000", "bg_opacity": 0, "radius": 14, "border_color": "#80553C", "border_width": 1},
+    {"type": "rect", "x": 66, "y": 408, "w": 116, "h": 20, "bg_color": "#130E0C", "bg_opacity": 185, "radius": 6},
+    {"type": "label", "x": 70, "y": 410, "w": 112, "h": 18, "text": "DRUM ROAST", "font_size": 10, "fg_color": "#EED8C1", "text_align": "center"},
+
+    {"type": "label", "x": 320, "y": 356, "w": 160, "h": 26, "text": "Origin · Roast · Craft", "font_size": 13, "fg_color": "#E8B07B", "text_align": "center", "font": "../assets/gsp/LiberationSerif-Regular.ttf"},
+    {"type": "label", "x": 320, "y": 384, "w": 160, "h": 20, "text": "Tap a card for details", "font_size": 11, "fg_color": "#B89B87", "text_align": "center"},
+
+    {"type": "image", "name": "latte_clip", "x": 486, "y": 324, "w": 256, "h": 112, "image": "../assets/gsp/latte-live.mp4", "animation_codec": "hardware_jpeg", "quality": 74, "video_loop_count": 0},
+    {"type": "image", "name": "latte_steam", "x": 566, "y": 316, "w": 96, "h": 112, "image": "../assets/gsp/steam-plume.png", "animation_codec": "lossless"},
+    {"type": "rect", "x": 486, "y": 324, "w": 256, "h": 112, "bg_color": "#000000", "bg_opacity": 0, "radius": 14, "border_color": "#80553C", "border_width": 1},
+    {"type": "rect", "x": 494, "y": 408, "w": 118, "h": 20, "bg_color": "#130E0C", "bg_opacity": 185, "radius": 6},
+    {"type": "label", "x": 496, "y": 410, "w": 114, "h": 18, "text": "MICROFOAM", "font_size": 10, "fg_color": "#EED8C1", "text_align": "center"},
+
+    {"type": "rect", "x": 344, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+    {"type": "rect", "x": 360, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+    {"type": "rect", "x": 376, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+    {"type": "rect", "x": 392, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+    {"type": "rect", "x": 408, "y": 456, "w": 24, "h": 4, "bg_color": "#E8B07B", "radius": 2},
+    {"type": "rect", "x": 440, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2}
+  ]
+}

@@ -40,13 +40,10 @@
 static const char *TAG = "S31-Korvo";
 
 static esp_lcd_panel_handle_t s_lcd_panel;
-static bsp_display_config_t s_lcd_config;
-static bool s_lcd_config_valid;
-static lv_display_t *s_lvgl_display;
+static uint8_t s_lcd_num_fbs;
 static i2c_master_bus_handle_t s_i2c_bus;
 static esp_lcd_panel_io_handle_t s_touch_io;
 static esp_lcd_touch_handle_t s_touch;
-static lv_indev_t *s_touch_indev;
 static i2s_chan_handle_t s_audio_tx_chan;
 static i2s_chan_handle_t s_audio_rx_chan;
 static const audio_codec_data_if_t *s_audio_data_if;
@@ -93,12 +90,6 @@ struct bsp_camera_t {
 /* ==========================================================================
  * Private Functions
  * ========================================================================== */
-
-static bsp_display_config_t bsp_display_get_default_config(void)
-{
-    const bsp_display_config_t config = BSP_DISPLAY_DEFAULT_CONFIG();
-    return config;
-}
 
 static esp_err_t bsp_config_output_gpio(gpio_num_t gpio_num, int level)
 {
@@ -151,7 +142,7 @@ static void bsp_display_fill_data_gpio_nums(gpio_num_t data_gpio_nums[ESP_LCD_RG
     memcpy(data_gpio_nums, pins, sizeof(pins));
 }
 
-static void bsp_touch_get_rotation_flags(esp_lv_adapter_rotation_t rotation,
+static void bsp_touch_get_rotation_flags(bsp_lcd_rotation_t rotation,
                                          bool *swap_xy,
                                          bool *mirror_x,
                                          bool *mirror_y)
@@ -161,19 +152,19 @@ static void bsp_touch_get_rotation_flags(esp_lv_adapter_rotation_t rotation,
     bool y_mirror = false;
 
     switch (rotation) {
-    case ESP_LV_ADAPTER_ROTATE_90:
+    case BSP_LCD_ROTATE_90:
         swap = true;
         x_mirror = true;
         break;
-    case ESP_LV_ADAPTER_ROTATE_180:
+    case BSP_LCD_ROTATE_180:
         x_mirror = true;
         y_mirror = true;
         break;
-    case ESP_LV_ADAPTER_ROTATE_270:
+    case BSP_LCD_ROTATE_270:
         swap = true;
         y_mirror = true;
         break;
-    case ESP_LV_ADAPTER_ROTATE_0:
+    case BSP_LCD_ROTATE_0:
     default:
         break;
     }
@@ -487,7 +478,7 @@ esp_err_t bsp_led_clear(void)
  * Touch
  * ========================================================================== */
 
-esp_err_t bsp_touch_new(esp_lv_adapter_rotation_t rotation, esp_lcd_touch_handle_t *ret_touch)
+esp_err_t bsp_touch_new(bsp_lcd_rotation_t rotation, esp_lcd_touch_handle_t *ret_touch)
 {
     ESP_RETURN_ON_FALSE(ret_touch, ESP_ERR_INVALID_ARG, TAG, "touch handle output is null");
 
@@ -900,18 +891,17 @@ esp_err_t bsp_display_backlight_off(void)
     return bsp_config_output_gpio(BSP_LCD_BACKLIGHT, 0);
 }
 
-esp_err_t bsp_display_new(const bsp_display_config_t *config, esp_lcd_panel_handle_t *ret_panel)
+esp_err_t bsp_display_new(uint8_t num_fbs, esp_lcd_panel_handle_t *ret_panel)
 {
     ESP_RETURN_ON_FALSE(ret_panel, ESP_ERR_INVALID_ARG, TAG, "panel handle output is null");
 
     if (s_lcd_panel) {
+        ESP_RETURN_ON_FALSE(num_fbs == s_lcd_num_fbs, ESP_ERR_INVALID_STATE, TAG,
+                            "RGB panel already uses %u framebuffers", (unsigned int)s_lcd_num_fbs);
         *ret_panel = s_lcd_panel;
         return ESP_OK;
     }
 
-    bsp_display_config_t active_config = config ? *config : bsp_display_get_default_config();
-    uint8_t num_fbs = esp_lv_adapter_get_required_frame_buffer_count(active_config.tear_avoid_mode,
-                                                                     active_config.rotation);
     ESP_RETURN_ON_FALSE(num_fbs > 0 && num_fbs <= ESP_RGB_LCD_PANEL_MAX_FB_NUM,
                         ESP_ERR_INVALID_ARG, TAG, "invalid RGB frame buffer count: %u",
                         (unsigned int)num_fbs);
@@ -977,112 +967,11 @@ esp_err_t bsp_display_new(const bsp_display_config_t *config, esp_lcd_panel_hand
     }
 
     s_lcd_panel = panel;
-    s_lcd_config = active_config;
-    s_lcd_config_valid = true;
+    s_lcd_num_fbs = num_fbs;
     *ret_panel = panel;
 
     ESP_LOGI(TAG, "RGB LCD initialized");
     return ESP_OK;
-}
-
-lv_display_t *bsp_display_start(void)
-{
-    return bsp_display_start_with_config(NULL);
-}
-
-lv_display_t *bsp_display_start_with_config(const bsp_display_config_t *config)
-{
-    if (s_lvgl_display) {
-        return s_lvgl_display;
-    }
-
-    bsp_display_config_t active_config = config ? *config : bsp_display_get_default_config();
-
-    esp_err_t ret = bsp_display_new(&active_config, &s_lcd_panel);
-    if (ret != ESP_OK) {
-        ESP_LOGE(TAG, "display panel init failed (%s)", esp_err_to_name(ret));
-        return NULL;
-    }
-    if (s_lcd_config_valid) {
-        active_config = s_lcd_config;
-    }
-
-    if (!esp_lv_adapter_is_initialized()) {
-        esp_lv_adapter_config_t adapter_config = ESP_LV_ADAPTER_DEFAULT_CONFIG();
-        if (active_config.task_stack_size > 0) {
-            adapter_config.task_stack_size = active_config.task_stack_size;
-        }
-        ret = esp_lv_adapter_init(&adapter_config);
-        if (ret != ESP_OK) {
-            ESP_LOGE(TAG, "LVGL adapter init failed (%s)", esp_err_to_name(ret));
-            return NULL;
-        }
-    }
-
-    esp_lv_adapter_display_config_t display_config = ESP_LV_ADAPTER_DISPLAY_RGB_DEFAULT_CONFIG(
-                s_lcd_panel, NULL, BSP_LCD_H_RES, BSP_LCD_V_RES, active_config.rotation);
-    display_config.tear_avoid_mode = active_config.tear_avoid_mode;
-    if (active_config.buffer_height > 0) {
-        display_config.profile.buffer_height = active_config.buffer_height;
-    }
-    display_config.profile.enable_ppa_accel = active_config.enable_ppa_accel;
-
-    s_lvgl_display = esp_lv_adapter_register_display(&display_config);
-    if (!s_lvgl_display) {
-        ESP_LOGE(TAG, "register RGB display to LVGL adapter failed");
-        return NULL;
-    }
-
-    if (!active_config.enable_touch) {
-        ESP_LOGW(TAG, "Touch init skipped by display configuration");
-    } else {
-        ret = bsp_touch_new(active_config.rotation, &s_touch);
-        if (ret != ESP_OK) {
-            ESP_LOGW(TAG, "touch init failed (%s), continue without touch", esp_err_to_name(ret));
-        } else {
-            esp_lv_adapter_touch_config_t touch_config = ESP_LV_ADAPTER_TOUCH_DEFAULT_CONFIG(s_lvgl_display, s_touch);
-            s_touch_indev = esp_lv_adapter_register_touch(&touch_config);
-            if (!s_touch_indev) {
-                ESP_LOGW(TAG, "register touch to LVGL adapter failed");
-            }
-        }
-    }
-
-    ret = esp_lv_adapter_start();
-    if (ret != ESP_OK) {
-        ESP_LOGE(TAG, "LVGL adapter start failed (%s)", esp_err_to_name(ret));
-        esp_lv_adapter_unregister_display(s_lvgl_display);
-        s_lvgl_display = NULL;
-        return NULL;
-    }
-
-    ESP_LOGI(TAG, "Display registered to esp_lvgl_adapter");
-    return s_lvgl_display;
-}
-
-lv_display_t *bsp_display_get(void)
-{
-    return s_lvgl_display;
-}
-
-esp_lcd_panel_handle_t bsp_display_get_panel(void)
-{
-    return s_lcd_panel;
-}
-
-lv_indev_t *bsp_display_get_input_dev(void)
-{
-    return s_touch_indev;
-}
-
-bool bsp_display_lock(int32_t timeout_ms)
-{
-    return esp_lv_adapter_lock(timeout_ms) == ESP_OK;
-}
-
-void bsp_display_unlock(void)
-{
-    esp_lv_adapter_unlock();
 }
 
 /* ==========================================================================

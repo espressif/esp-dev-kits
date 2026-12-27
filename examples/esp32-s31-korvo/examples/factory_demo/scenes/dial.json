@@ -1,0 +1,50 @@
+{
+  "screen": "dial",
+  "w": 800,
+  "h": 480,
+  "screen_bg": "#100D0D",
+  "swipe": true,
+  "swipe_target": true,
+  "font": "../assets/gsp/Montserrat-Medium.ttf",
+  "default_font_size": 14,
+  "font_charset": "",
+  "objects": [
+    {"type": "image", "name": "cockpit_bg", "x": 0, "y": 0, "w": 800, "h": 480, "image": "../assets/gsp/bg-cockpit.jpg", "codec": "jpeg", "quality": 88, "dither": true},
+
+    {"type": "image", "x": 28, "y": 18, "w": 34, "h": 34, "image": "../assets/gsp/bean-mark.svg"},
+    {"type": "label", "x": 72, "y": 16, "w": 280, "h": 36, "text": "Precision Dials", "font_size": 24, "fg_color": "#FAF0E4", "font": "../assets/gsp/LiberationSerif-Regular.ttf"},
+    {"type": "button", "x": 574, "y": 18, "w": 96, "h": 36, "text": "Brew", "font_size": 14, "radius": 10, "bg_color": "#E8B07B", "fg_color": "#1E120D", "callback": "brew"},
+    {"type": "button", "x": 680, "y": 18, "w": 92, "h": 36, "text": "Factory", "font_size": 14, "radius": 10, "bg_color": "#241915", "fg_color": "#FAF0E4", "border_color": "#6E4A36", "border_width": 1, "callback": "factory"},
+
+    {"type": "glass", "name": "left_dial_glass", "backdrop": "cockpit_bg", "x": 28, "y": 74, "w": 360, "h": 362, "blur": 14, "tint_color": "#141010", "tint_opacity": 148, "radius": 24},
+    {"type": "rect", "x": 28, "y": 74, "w": 360, "h": 362, "bg_color": "#000000", "bg_opacity": 0, "radius": 24, "border_color": "#744F3B", "border_width": 1},
+    {"type": "label", "x": 280, "y": 80, "w": 92, "h": 72, "text": "°C", "font_size": 56, "fg_color": "#FAF0E4", "opacity": 20, "text_align": "right", "font": "../assets/gsp/LiberationSerif-Regular.ttf"},
+    {"type": "label", "x": 48, "y": 90, "w": 320, "h": 20, "text": "BOILER TEMPERATURE", "font_size": 11, "fg_color": "#E8B07B", "text_align": "center"},
+    {"type": "image", "x": 98, "y": 122, "w": 220, "h": 220, "image": "../assets/gsp/temp-dial.png", "codec": "lossless"},
+    {"type": "arc", "name": "temp_arc", "bind": "temp_arc", "x": 116, "y": 140, "w": 184, "h": 184, "min": 85, "max": 96, "value": 93, "start_angle": 225, "sweep": 270, "thickness": 14, "bg_color": "#2F221E", "fg_color": "#F39A63", "interactive": true, "callback": "set_temp_arc"},
+    {"type": "label", "x": 134, "y": 204, "w": 148, "h": 48, "text": "93°C", "font_size": 40, "fg_color": "#FAF0E4", "text_align": "center", "font": "../assets/gsp/LiberationSerif-Regular.ttf", "name": "cockpit_temp", "bind": "cockpit_temp", "bind_target": "text", "font_charset": " 0123456789C°"},
+    {"type": "label", "x": 118, "y": 258, "w": 180, "h": 20, "text": "PID CONTROL", "font_size": 11, "fg_color": "#BCA08E", "text_align": "center"},
+    {"type": "label", "x": 48, "y": 380, "w": 320, "h": 22, "text": "Drag ring to adjust  ·  85°C – 96°C", "font_size": 12, "fg_color": "#B89B87", "text_align": "center"},
+
+    {"type": "glass", "name": "right_dial_glass", "backdrop": "cockpit_bg", "x": 412, "y": 74, "w": 360, "h": 362, "blur": 14, "tint_color": "#141010", "tint_opacity": 148, "radius": 24},
+    {"type": "rect", "x": 412, "y": 74, "w": 360, "h": 362, "bg_color": "#000000", "bg_opacity": 0, "radius": 24, "border_color": "#744F3B", "border_width": 1},
+    {"type": "label", "x": 586, "y": 82, "w": 170, "h": 68, "text": "BAR", "font_size": 38, "fg_color": "#FAF0E4", "opacity": 20, "text_align": "right", "font": "../assets/gsp/LiberationSerif-Regular.ttf"},
+    {"type": "label", "x": 432, "y": 90, "w": 320, "h": 20, "text": "EXTRACTION PRESSURE", "font_size": 11, "fg_color": "#E8B07B", "text_align": "center"},
+    {"type": "image", "x": 482, "y": 122, "w": 220, "h": 220, "image": "../assets/gsp/gauge-dial.png", "codec": "lossless"},
+    {"type": "arc", "name": "bar_arc", "x": 502, "y": 142, "w": 180, "h": 180, "min": 0, "max": 120, "value": 90, "start_angle": 225, "sweep": 270, "thickness": 8, "bg_color": "#2C201C", "fg_color": "#E8B07B", "interactive": false},
+    {"type": "needle", "name": "bar_needle", "x": 496, "y": 136, "w": 192, "h": 192, "angle": 68, "thickness": 4, "tail_length": 24, "fg_color": "#FF7557"},
+    {"type": "shape", "shape": "circle", "x": 584, "y": 224, "w": 16, "h": 16, "bg_color": "#FAF0E4", "border_color": "#E8B07B", "border_width": 2},
+    {"type": "label", "x": 508, "y": 284, "w": 168, "h": 34, "text": "9.0 bar", "font_size": 26, "fg_color": "#FAF0E4", "text_align": "center", "font": "../assets/gsp/LiberationSerif-Regular.ttf", "name": "cockpit_bar", "bind": "cockpit_bar", "bind_target": "text", "font_charset": " 0123456789abr."},
+
+    {"type": "button", "x": 444, "y": 374, "w": 92, "h": 38, "text": "6 bar", "font_size": 13, "radius": 10, "bg_color": "#2A1E19", "fg_color": "#FAF0E4", "border_color": "#6A4735", "border_width": 1, "name": "preset_6", "bind": "preset_6", "bind_target": "color", "events": [{"event": "click", "action": "call", "callback": "preset_bar", "arg": 6}]},
+    {"type": "button", "x": 546, "y": 374, "w": 92, "h": 38, "text": "9 bar", "font_size": 13, "radius": 10, "bg_color": "#B86E42", "fg_color": "#FAF0E4", "border_color": "#E8B07B", "border_width": 1, "name": "preset_9", "bind": "preset_9", "bind_target": "color", "events": [{"event": "click", "action": "call", "callback": "preset_bar", "arg": 9}]},
+    {"type": "button", "x": 648, "y": 374, "w": 92, "h": 38, "text": "10 bar", "font_size": 13, "radius": 10, "bg_color": "#2A1E19", "fg_color": "#FAF0E4", "border_color": "#6A4735", "border_width": 1, "name": "preset_10", "bind": "preset_10", "bind_target": "color", "events": [{"event": "click", "action": "call", "callback": "preset_bar", "arg": 10}]},
+
+    {"type": "rect", "x": 344, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+    {"type": "rect", "x": 360, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+    {"type": "rect", "x": 376, "y": 456, "w": 24, "h": 4, "bg_color": "#E8B07B", "radius": 2},
+    {"type": "rect", "x": 408, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+    {"type": "rect", "x": 424, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+    {"type": "rect", "x": 440, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2}
+  ]
+}

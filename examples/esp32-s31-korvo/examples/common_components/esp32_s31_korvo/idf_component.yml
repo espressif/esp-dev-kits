@@ -1,4 +1,4 @@
-version: "0.1.0"
+version: "0.2.0"
 description: Board Support Package for ESP32-S31-Korvo
 url: https://github.com/espressif/esp-dev-kits/tree/master/examples/esp32-s31-korvo/examples/common_components/esp32_s31_korvo
 
@@ -10,9 +10,6 @@ tags:
 
 dependencies:
   idf: ">=6.1.0"
-  espressif/esp_lvgl_adapter:
-    version: "^0.7.0"
-    public: true
   button:
     version: "^4"
     public: true

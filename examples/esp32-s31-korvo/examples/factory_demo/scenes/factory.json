@@ -1,0 +1,54 @@
+{
+  "screen": "factory",
+  "w": 800,
+  "h": 480,
+  "screen_bg": "#001021",
+  "swipe": false,
+  "swipe_target": false,
+  "font": "../assets/gsp/Montserrat-Medium.ttf",
+  "default_font_size": 14,
+  "font_charset": "",
+  "objects": [
+    {"type": "rect", "x": -60, "y": -40, "w": 260, "h": 260, "bg_color": "#292429", "radius": 130},
+    {"type": "rect", "x": 620, "y": 290, "w": 220, "h": 220, "bg_color": "#102C4A", "radius": 110},
+
+    {"type": "rect", "x": 24, "y": 20, "w": 752, "h": 72, "bg_color": "#101F32", "radius": 22, "border_color": "#324B66", "border_width": 1, "shadow_color": "#000000", "shadow_opacity": 38, "shadow_offset_y": 3},
+    {"type": "label", "x": 43, "y": 37, "w": 460, "h": 33, "text": "Korvo Factory Demo", "font_size": 24, "fg_color": "#F4F5F7"},
+    {"type": "label", "x": 43, "y": 71, "w": 455, "h": 19, "text": "LCD / Camera / Audio / LED / SD / Buttons", "font_size": 14, "fg_color": "#9EAEBF"},
+    {"type": "button", "x": 583, "y": 39, "w": 174, "h": 34, "text": "Coffee Demo", "bg_color": "#E77D52", "fg_color": "#F4F5F7", "font_size": 14, "radius": 17, "callback": "open_coffee"},
+
+    {"type": "rect", "x": 24, "y": 110, "w": 484, "h": 258, "bg_color": "#14263D", "radius": 22, "border_color": "#324B66", "border_width": 1, "shadow_color": "#000000", "shadow_opacity": 38, "shadow_offset_y": 3},
+    {"type": "rect", "x": 33, "y": 119, "w": 240, "h": 240, "bg_color": "#05080E", "radius": 20, "border_color": "#2D405A", "border_width": 1},
+    {"type": "image", "x": 33, "y": 119, "w": 240, "h": 240, "image": "../assets/gsp/camera-placeholder.png", "name": "camera_preview", "canvas": "push", "bind": "camera_preview", "codec": "lossless"},
+    {"type": "rect", "x": 33, "y": 119, "w": 240, "h": 240, "bg_color": "#05080E", "radius": 20, "border_color": "#2D405A", "border_width": 1, "bg_opacity": 0},
+    {"type": "rect", "x": 42, "y": 128, "w": 88, "h": 26, "bg_color": "#1A2E48", "radius": 13, "bg_opacity": 204},
+    {"type": "label", "x": 42, "y": 128, "w": 88, "h": 26, "text": "240 preview", "font_size": 14, "fg_color": "#F4F5F7", "text_align": "center"},
+    {"type": "label", "x": 291, "y": 123, "w": 190, "h": 23, "text": "Camera", "font_size": 18, "fg_color": "#F4F5F7"},
+    {"type": "label", "x": 291, "y": 152, "w": 190, "h": 38, "text": "Auto camera, 240 x 240 preview", "font_size": 14, "fg_color": "#9EAEBF", "text_wrap": true},
+    {"type": "label", "x": 291, "y": 191, "w": 190, "h": 42, "text": "CAM: WAIT\n240x240", "font_size": 14, "fg_color": "#F4F5F7", "name": "camera_status", "bind": "camera_status", "bind_target": "text", "font_charset": "0123456789:ACDEIKLMORTWx"},
+
+    {"type": "rect", "x": 524, "y": 110, "w": 252, "h": 160, "bg_color": "#122436", "radius": 22, "border_color": "#324B66", "border_width": 1, "shadow_color": "#000000", "shadow_opacity": 38, "shadow_offset_y": 3},
+    {"type": "label", "x": 543, "y": 127, "w": 216, "h": 33, "text": "Audio Test", "font_size": 24, "fg_color": "#F4F5F7"},
+    {"type": "progress", "x": 543, "y": 161, "w": 216, "h": 14, "name": "audio_progress", "bind": "audio_progress", "value": 0, "bg_color": "#1E3248", "fg_color": "#FF8A5B", "radius": 7},
+    {"type": "button", "x": 543, "y": 183, "w": 216, "h": 40, "text": "Record", "bg_color": "#FF8A5B", "fg_color": "#F4F5F7", "font_size": 18, "radius": 18, "callback": "audio_toggle", "name": "audio_button", "bind": "audio_button", "bind_target": "text", "font_charset": "RScdeginoprst"},
+    {"type": "label", "x": 543, "y": 229, "w": 216, "h": 20, "text": "Idle", "font_size": 14, "fg_color": "#9EAEBF", "name": "audio_status", "bind": "audio_status", "bind_target": "text", "font_charset": "EIPRUacdegiklnorwy"},
+
+    {"type": "rect", "x": 524, "y": 286, "w": 252, "h": 82, "bg_color": "#17426A", "radius": 22, "border_color": "#324B66", "border_width": 1, "shadow_color": "#000000", "shadow_opacity": 38, "shadow_offset_y": 3, "name": "storage_card", "bind": "storage_card", "bind_target": "color"},
+    {"type": "label", "x": 543, "y": 304, "w": 135, "h": 24, "text": "Storage", "font_size": 18, "fg_color": "#F4F5F7"},
+    {"type": "label", "x": 543, "y": 339, "w": 136, "h": 24, "text": "Not checked", "font_size": 14, "fg_color": "#F4F5F7", "name": "storage_status", "bind": "storage_status", "bind_target": "text", "overflow": "ellipsis", "font_charset": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~°…"},
+    {"type": "button", "x": 691, "y": 327, "w": 78, "h": 34, "text": "Probe", "bg_color": "#61A8FF", "fg_color": "#F4F5F7", "font_size": 14, "radius": 18, "callback": "storage_probe"},
+
+    {"type": "rect", "x": 24, "y": 382, "w": 486, "h": 92, "bg_color": "#112133", "radius": 22, "border_color": "#324B66", "border_width": 1, "shadow_color": "#000000", "shadow_opacity": 38, "shadow_offset_y": 3},
+    {"type": "label", "x": 35, "y": 393, "w": 450, "h": 23, "text": "Buttons / LED", "font_size": 18, "fg_color": "#F4F5F7"},
+    {"type": "button", "x": 35, "y": 417, "w": 108, "h": 34, "text": "set", "bg_color": "#1A2D43", "fg_color": "#F4F5F7", "font_size": 14, "radius": 14, "name": "led_0", "bind": "led_0", "bind_target": "color", "border_width": 1, "border_color": "#344D67", "pressed_color": "#FFB047", "events": [{"event": "press", "action": "call", "callback": "led_press", "arg": 0}]},
+    {"type": "button", "x": 151, "y": 417, "w": 108, "h": 34, "text": "mode", "bg_color": "#1A2D43", "fg_color": "#F4F5F7", "font_size": 14, "radius": 14, "name": "led_1", "bind": "led_1", "bind_target": "color", "border_width": 1, "border_color": "#344D67", "pressed_color": "#61A8FF", "events": [{"event": "press", "action": "call", "callback": "led_press", "arg": 1}]},
+    {"type": "button", "x": 267, "y": 417, "w": 108, "h": 34, "text": "vol-", "bg_color": "#1A2D43", "fg_color": "#F4F5F7", "font_size": 14, "radius": 14, "name": "led_2", "bind": "led_2", "bind_target": "color", "border_width": 1, "border_color": "#344D67", "pressed_color": "#63D5B4", "events": [{"event": "press", "action": "call", "callback": "led_press", "arg": 2}]},
+    {"type": "button", "x": 383, "y": 417, "w": 108, "h": 34, "text": "vol+", "bg_color": "#1A2D43", "fg_color": "#F4F5F7", "font_size": 14, "radius": 14, "name": "led_3", "bind": "led_3", "bind_target": "color", "border_width": 1, "border_color": "#344D67", "pressed_color": "#FF6B5C", "events": [{"event": "press", "action": "call", "callback": "led_press", "arg": 3}]},
+    {"type": "label", "x": 35, "y": 453, "w": 456, "h": 20, "text": "Idle | LED: Off", "font_size": 14, "fg_color": "#9EAEBF", "name": "button_status", "bind": "button_status", "bind_target": "text", "overflow": "ellipsis", "font_charset": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~°…"},
+
+    {"type": "rect", "x": 526, "y": 382, "w": 250, "h": 92, "bg_color": "#17426A", "radius": 22, "border_color": "#324B66", "border_width": 1, "shadow_color": "#000000", "shadow_opacity": 38, "shadow_offset_y": 3, "name": "usb_card", "bind": "usb_card", "bind_target": "color"},
+    {"type": "label", "x": 537, "y": 393, "w": 225, "h": 23, "text": "USB HID", "font_size": 18, "fg_color": "#F4F5F7"},
+    {"type": "label", "x": 537, "y": 419, "w": 226, "h": 22, "text": "USB: Waiting", "font_size": 14, "fg_color": "#F4F5F7", "name": "usb_status", "bind": "usb_status", "bind_target": "text", "overflow": "ellipsis", "font_charset": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~°…"},
+    {"type": "label", "x": 537, "y": 445, "w": 226, "h": 22, "text": "Input:0", "font_size": 14, "fg_color": "#9EAEBF", "name": "usb_input", "bind": "usb_input", "bind_target": "text", "overflow": "ellipsis", "font_charset": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~°…"}
+  ]
+}
