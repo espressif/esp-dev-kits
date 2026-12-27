@@ -1,0 +1,20 @@
+version: "0.1.0"
+description: Board Support Package for ESP32-S31-Function-CoreBoard
+url: https://github.com/espressif/esp-dev-kits/tree/master/examples/esp32-s31-function-coreboard/examples/common_components/esp32_s31_function_coreboard
+
+targets:
+  - esp32s31
+
+tags:
+  - bsp
+
+dependencies:
+  idf: ">=6.1.0"
+
+  espressif/esp_codec_dev:
+    version: "^1.5.9"
+    public: true
+
+  espressif/led_strip:
+    version: "^3.0.3"
+    public: true
