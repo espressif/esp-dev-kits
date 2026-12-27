@@ -1,0 +1,17 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "services/factory_audio.c"
+        "services/factory_eth.c"
+        "services/factory_led.c"
+        "services/factory_usb.c"
+    INCLUDE_DIRS
+        "."
+        "services"
+    PRIV_REQUIRES
+        esp32_s31_function_coreboard
+        esp_app_format
+        esp_eth
+        esp_event
+        espressif__usb
+)
