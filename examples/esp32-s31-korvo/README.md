@@ -6,8 +6,4 @@
 
 ## Examples
 
-The following examples are recommended to be developed with the ESP-IDF **master** branch.
-
-* [Factory Demo](./examples/factory_demo/)
-
-The factory demo and other published examples can be flashed through the [ESP Launchpad](https://espressif.github.io/esp-launchpad/?flashConfigURL=https://espressif2022.github.io/ESP32-P4-Function-EV-Board/launchpad.toml).
+* [Factory Demo and Coffee Showcase](./examples/factory_demo/README.md) ([中文](./examples/factory_demo/README_CN.md)) — ESP-IDF `release/v6.1`

@@ -1,0 +1,77 @@
+{
+  "screen": "coffee",
+  "w": 800,
+  "h": 480,
+  "screen_bg": "#120D0C",
+  "swipe": true,
+  "swipe_target": true,
+  "font": "../assets/gsp/Montserrat-Medium.ttf",
+  "default_font_size": 14,
+  "font_charset": "",
+  "objects": [
+    {"type": "image", "name": "menu_bg", "x": 0, "y": 0, "w": 800, "h": 480, "image": "../assets/gsp/bg-menu.jpg", "codec": "jpeg", "quality": 88, "dither": true},
+
+    {"type": "rect", "x": 376, "y": 6, "w": 48, "h": 3, "bg_color": "#E8B07B", "radius": 2},
+    {"type": "image", "x": 28, "y": 18, "w": 34, "h": 34, "image": "../assets/gsp/bean-mark.svg"},
+    {"type": "label", "x": 72, "y": 16, "w": 240, "h": 36, "text": "Signature Menu", "font_size": 24, "fg_color": "#FAF0E4", "font": "../assets/gsp/LiberationSerif-Regular.ttf"},
+    {"type": "button", "x": 574, "y": 18, "w": 96, "h": 36, "text": "Recipe", "font_size": 14, "radius": 10, "bg_color": "#241915", "fg_color": "#E8B07B", "border_color": "#82573E", "border_width": 1, "events": [{"event": "click", "action": "drawer_open", "target_name": "profile", "animated": true}]},
+    {"type": "button", "x": 680, "y": 18, "w": 92, "h": 36, "text": "Factory", "font_size": 14, "radius": 10, "bg_color": "#241915", "fg_color": "#FAF0E4", "border_color": "#6E4A36", "border_width": 1, "callback": "factory"},
+
+    {"type": "glass", "name": "dossier_glass", "backdrop": "menu_bg", "x": 28, "y": 74, "w": 304, "h": 362, "blur": 15, "tint_color": "#19110E", "tint_opacity": 152, "radius": 24},
+    {"type": "rect", "x": 28, "y": 74, "w": 304, "h": 362, "bg_color": "#000000", "bg_opacity": 0, "radius": 24, "border_color": "#7D543D", "border_width": 1},
+
+    {"type": "label", "x": 50, "y": 92, "w": 260, "h": 20, "text": "01 / 05", "font_size": 11, "fg_color": "#E8B07B", "name": "drink_index", "bind": "drink_index", "bind_target": "text", "font_charset": " 0123456789/"},
+    {"type": "label", "x": 48, "y": 116, "w": 264, "h": 48, "text": "Espresso", "font_size": 38, "fg_color": "#FAF0E4", "font": "../assets/gsp/LiberationSerif-Regular.ttf", "name": "drink_name", "bind": "drink_name", "bind_target": "text", "font_charset": " ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"},
+    {"type": "label", "x": 50, "y": 168, "w": 260, "h": 26, "text": "32 ml  ·  93°C  ·  9 bar", "font_size": 15, "fg_color": "#F0BE8A", "name": "drink_recipe", "bind": "drink_recipe", "bind_target": "text", "font_charset": " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz°·/.-"},
+    {"type": "label", "x": 50, "y": 200, "w": 260, "h": 40, "text": "Dark cacao, velvety crema and roasted hazelnut.", "font_size": 13, "fg_color": "#CCB4A2", "text_wrap": true, "name": "drink_description", "bind": "drink_description", "bind_target": "text", "font_charset": " ,.ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-·"},
+
+    {"type": "rect", "x": 50, "y": 250, "w": 260, "h": 1, "bg_color": "#5C3D2D"},
+
+    {"type": "label", "x": 50, "y": 266, "w": 84, "h": 18, "text": "BODY", "font_size": 11, "fg_color": "#BCA08C"},
+    {"type": "progress", "x": 138, "y": 271, "w": 172, "h": 8, "name": "bar_body", "bind": "bar_body", "value": 88, "bg_color": "#32221B", "fg_color": "#E8B07B", "radius": 4},
+
+    {"type": "label", "x": 50, "y": 294, "w": 84, "h": 18, "text": "SWEET", "font_size": 11, "fg_color": "#BCA08C"},
+    {"type": "progress", "x": 138, "y": 299, "w": 172, "h": 8, "name": "bar_sweet", "bind": "bar_sweet", "value": 64, "bg_color": "#32221B", "fg_color": "#F3CB9E", "radius": 4},
+
+    {"type": "label", "x": 50, "y": 322, "w": 84, "h": 18, "text": "CREMA", "font_size": 11, "fg_color": "#BCA08C"},
+    {"type": "progress", "x": 138, "y": 327, "w": 172, "h": 8, "name": "bar_crema", "bind": "bar_crema", "value": 95, "bg_color": "#32221B", "fg_color": "#D48853", "radius": 4},
+
+    {"type": "button", "x": 50, "y": 366, "w": 260, "h": 48, "text": "Start Extraction", "font_size": 15, "radius": 12, "bg_color": "#E8B07B", "fg_color": "#1E120D", "callback": "brew"},
+
+    {"type": "label", "x": 356, "y": 76, "w": 416, "h": 104, "text": "CREMA", "font_size": 86, "fg_color": "#FAF0E4", "opacity": 22, "text_align": "center", "font": "../assets/gsp/LiberationSerif-Regular.ttf"},
+    {"type": "image", "x": 344, "y": 132, "w": 436, "h": 268, "image": "../assets/gsp/orbit-stage-composite.png", "codec": "lossless", "cache_policy": "preload", "dither": false},
+    {"type": "carousel", "x": 344, "y": 84, "w": 436, "h": 308, "name": "drinks", "icons": ["../assets/gsp/espresso.png", "../assets/gsp/latte.png", "../assets/gsp/ristretto.png", "../assets/gsp/cappuccino.png", "../assets/gsp/coldbrew.png"], "projection": "tilt", "depth": 82, "spacing": 56, "runtime_style": true, "period_ms": 180, "selected": 0, "callback": "select_drink"},
+    {"type": "label", "x": 364, "y": 408, "w": 396, "h": 22, "text": "Swipe cups to choose", "font_size": 12, "fg_color": "#C9B09E", "text_align": "center"},
+
+    {"type": "rect", "x": 344, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+    {"type": "rect", "x": 360, "y": 456, "w": 24, "h": 4, "bg_color": "#E8B07B", "radius": 2},
+    {"type": "rect", "x": 392, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+    {"type": "rect", "x": 408, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+    {"type": "rect", "x": 424, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+    {"type": "rect", "x": 440, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+
+    {"type": "drawer", "x": 0, "y": 0, "w": 800, "h": 268, "name": "profile", "edge": "top", "open": false, "bg_color": "#1F1613DE", "border_color": "#82573E", "border_width": 1},
+    {"type": "label", "x": 28, "y": 18, "w": 380, "h": 34, "text": "Recipe Settings", "font_size": 24, "fg_color": "#FAF0E4", "parent_name": "profile", "font": "../assets/gsp/LiberationSerif-Regular.ttf"},
+    {"type": "button", "x": 676, "y": 18, "w": 96, "h": 36, "text": "Done", "font_size": 14, "radius": 10, "bg_color": "#34241E", "fg_color": "#FAF0E4", "border_color": "#7D543D", "border_width": 1, "events": [{"event": "click", "action": "drawer_close", "target_name": "profile", "animated": true}], "parent_name": "profile"},
+
+    {"type": "label", "x": 28, "y": 68, "w": 160, "h": 28, "text": "Peak Pressure", "font_size": 15, "fg_color": "#FAF0E4", "parent_name": "profile"},
+    {"type": "slider", "x": 210, "y": 64, "w": 420, "h": 34, "name": "pressure_slider", "min": 6, "max": 10, "value": 9, "track_size": 6, "radius": 14, "bg_color": "#5D4031", "fg_color": "#E8B07B", "knob_color": "#FAF0E4", "callback": "set_pressure", "parent_name": "profile"},
+    {"type": "label", "x": 650, "y": 68, "w": 122, "h": 28, "text": "9 bar", "font_size": 18, "fg_color": "#E8B07B", "text_align": "right", "parent_name": "profile", "name": "drawer_pressure", "bind": "drawer_pressure", "bind_target": "text", "font_charset": " 0123456789abr."},
+
+    {"type": "label", "x": 28, "y": 114, "w": 160, "h": 28, "text": "Brew Temp", "font_size": 15, "fg_color": "#FAF0E4", "parent_name": "profile"},
+    {"type": "slider", "x": 210, "y": 110, "w": 420, "h": 34, "name": "temp_slider", "min": 85, "max": 96, "value": 93, "track_size": 6, "radius": 14, "bg_color": "#5D4031", "fg_color": "#F39A63", "knob_color": "#FAF0E4", "callback": "set_temp", "parent_name": "profile"},
+    {"type": "label", "x": 650, "y": 114, "w": 122, "h": 28, "text": "93°C", "font_size": 18, "fg_color": "#F39A63", "text_align": "right", "parent_name": "profile", "name": "drawer_temp", "bind": "drawer_temp", "bind_target": "text", "font_charset": " 0123456789C°"},
+
+    {"type": "label", "x": 28, "y": 160, "w": 160, "h": 28, "text": "Cup Yield", "font_size": 15, "fg_color": "#FAF0E4", "parent_name": "profile"},
+    {"type": "slider", "x": 210, "y": 156, "w": 420, "h": 34, "name": "volume_slider", "min": 20, "max": 260, "value": 32, "track_size": 6, "radius": 14, "bg_color": "#5D4031", "fg_color": "#6FD0F6", "knob_color": "#FAF0E4", "callback": "set_volume", "parent_name": "profile"},
+    {"type": "label", "x": 650, "y": 160, "w": 122, "h": 28, "text": "32 ml", "font_size": 18, "fg_color": "#6FD0F6", "text_align": "right", "parent_name": "profile", "name": "drawer_volume", "bind": "drawer_volume", "bind_target": "text", "font_charset": " 0123456789lm"},
+
+    {"type": "label", "x": 28, "y": 210, "w": 140, "h": 28, "text": "Pre-Infusion", "font_size": 14, "fg_color": "#D4BBA8", "parent_name": "profile"},
+    {"type": "toggle", "x": 170, "y": 206, "w": 64, "h": 32, "name": "preinfuse_toggle", "checked": true, "bg_color": "#4E362B", "fg_color": "#E8B07B", "callback": "toggle_preinfuse", "parent_name": "profile"},
+
+    {"type": "label", "x": 300, "y": 210, "w": 130, "h": 28, "text": "Double Shot", "font_size": 14, "fg_color": "#D4BBA8", "parent_name": "profile"},
+    {"type": "toggle", "x": 436, "y": 206, "w": 64, "h": 32, "name": "double_toggle", "checked": false, "bg_color": "#4E362B", "fg_color": "#68D8A6", "callback": "toggle_double", "parent_name": "profile"},
+
+    {"type": "rect", "x": 376, "y": 254, "w": 48, "h": 3, "bg_color": "#E8B07B", "radius": 2, "parent_name": "profile"}
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "screen": "atelier",
+  "w": 800,
+  "h": 480,
+  "screen_bg": "#0E0A09",
+  "swipe": true,
+  "swipe_target": true,
+  "font": "../assets/gsp/Montserrat-Medium.ttf",
+  "default_font_size": 14,
+  "font_charset": "",
+  "objects": [
+    {"type": "image", "name": "hero_bg", "x": 0, "y": 0, "w": 800, "h": 480, "image": "../assets/gsp/atelier-hero.jpg", "codec": "jpeg", "quality": 89, "dither": true},
+    {"type": "image", "name": "hero_live", "x": 448, "y": 112, "w": 304, "h": 288, "image": "../assets/gsp/atelier-pour.mp4", "animation_codec": "hardware_jpeg", "quality": 75, "video_loop_count": 0},
+    {"type": "image", "name": "hero_dust", "x": 492, "y": 124, "w": 144, "h": 112, "image": "../assets/gsp/ambient-dust.png", "animation_codec": "lossless"},
+
+    {"type": "rect", "x": 376, "y": 6, "w": 48, "h": 3, "bg_color": "#E8B07B", "radius": 2},
+    {"type": "image", "x": 28, "y": 20, "w": 34, "h": 34, "image": "../assets/gsp/bean-mark.svg"},
+    {"type": "label", "x": 72, "y": 20, "w": 220, "h": 34, "text": "ESPRESSO  ATELIER", "font_size": 13, "fg_color": "#E8B07B"},
+    {"type": "button", "x": 364, "y": 18, "w": 96, "h": 36, "text": "Controls", "font_size": 14, "radius": 10, "bg_color": "#241915", "fg_color": "#E8B07B", "border_color": "#82573E", "border_width": 1, "events": [{"event": "click", "action": "drawer_open", "target_name": "atelier_drawer", "animated": true}]},
+    {"type": "button", "x": 470, "y": 18, "w": 92, "h": 36, "text": "Factory", "font_size": 14, "radius": 10, "bg_color": "#241915", "fg_color": "#FAF0E4", "border_color": "#6E4A36", "border_width": 1, "callback": "factory"},
+
+    {"type": "glass", "name": "hero_glass", "backdrop": "hero_bg", "x": 28, "y": 82, "w": 368, "h": 348, "blur": 14, "tint_color": "#18100D", "tint_opacity": 142, "radius": 24},
+    {"type": "rect", "x": 28, "y": 82, "w": 368, "h": 348, "bg_color": "#000000", "bg_opacity": 0, "radius": 24, "border_color": "#7E543B", "border_width": 1},
+    {"type": "label", "x": 282, "y": 86, "w": 100, "h": 84, "text": "01", "font_size": 68, "fg_color": "#FAF0E4", "opacity": 26, "text_align": "right", "font": "../assets/gsp/LiberationSerif-Regular.ttf"},
+
+    {"type": "effect", "x": 52, "y": 108, "w": 84, "h": 3, "effect": "shimmer", "shimmer_style": "diagonal", "fg_color": "#FCE0BA", "bg_color": "#5C3C2A", "period_ms": 2600},
+    {"type": "label", "x": 50, "y": 124, "w": 324, "h": 70, "text": "Espresso", "font_size": 60, "fg_color": "#FAF0E4", "font": "../assets/gsp/LiberationSerif-Regular.ttf"},
+    {"type": "label", "x": 50, "y": 188, "w": 324, "h": 70, "text": "Atelier", "font_size": 60, "fg_color": "#FAF0E4", "font": "../assets/gsp/LiberationSerif-Regular.ttf"},
+    {"type": "label", "x": 52, "y": 264, "w": 318, "h": 28, "text": "Crafted from bean to cup.", "font_size": 15, "fg_color": "#CDB5A2"},
+
+    {"type": "effect", "x": 50, "y": 308, "w": 18, "h": 18, "effect": "pulse", "fg_color": "#68D8A6", "strength": 68, "softness": 85, "period_ms": 2400},
+    {"type": "label", "x": 74, "y": 305, "w": 292, "h": 24, "text": "Ready  ·  93°C  ·  9 bar", "font_size": 13, "fg_color": "#EED8C1", "name": "hero_status", "bind": "hero_status", "bind_target": "text", "font_charset": " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz°·.-/"},
+
+    {"type": "button", "x": 52, "y": 354, "w": 184, "h": 48, "text": "Choose a Coffee", "font_size": 15, "radius": 12, "bg_color": "#E8B07B", "fg_color": "#1E120D", "callback": "choose_coffee"},
+    {"type": "button", "x": 246, "y": 354, "w": 126, "h": 48, "text": "Roast Lab", "font_size": 15, "radius": 12, "bg_color": "#2A1D18", "fg_color": "#FAF0E4", "border_color": "#7E543B", "border_width": 1, "callback": "showcase"},
+
+    {"type": "rect", "x": 344, "y": 456, "w": 24, "h": 4, "bg_color": "#E8B07B", "radius": 2},
+    {"type": "rect", "x": 376, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+    {"type": "rect", "x": 392, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+    {"type": "rect", "x": 408, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+    {"type": "rect", "x": 424, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+    {"type": "rect", "x": 440, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+
+    {"type": "drawer", "x": 0, "y": 0, "w": 800, "h": 212, "name": "atelier_drawer", "edge": "top", "open": false, "bg_color": "#1F1613DE", "border_color": "#7D543D", "border_width": 1},
+    {"type": "label", "x": 28, "y": 18, "w": 360, "h": 34, "text": "Quick Controls", "font_size": 24, "fg_color": "#FAF0E4", "font": "../assets/gsp/LiberationSerif-Regular.ttf", "parent_name": "atelier_drawer"},
+    {"type": "button", "x": 676, "y": 18, "w": 96, "h": 36, "text": "Done", "font_size": 14, "radius": 10, "bg_color": "#32221D", "fg_color": "#FAF0E4", "border_color": "#7A523B", "border_width": 1, "events": [{"event": "click", "action": "drawer_close", "target_name": "atelier_drawer", "animated": true}], "parent_name": "atelier_drawer"},
+
+    {"type": "label", "x": 28, "y": 64, "w": 260, "h": 22, "text": "PAGE SWIPE TRANSITION", "font_size": 11, "fg_color": "#E8B07B", "parent_name": "atelier_drawer"},
+    {"type": "button", "x": 28, "y": 90, "w": 170, "h": 36, "text": "Slide", "font_size": 14, "radius": 10, "bg_color": "#B86E42", "fg_color": "#FAF0E4", "border_color": "#E8B07B", "border_width": 1, "name": "fx_slide", "bind": "fx_slide", "bind_target": "color", "events": [{"event": "click", "action": "call", "callback": "set_swipe_fx", "arg": 0}], "parent_name": "atelier_drawer"},
+    {"type": "button", "x": 210, "y": 90, "w": 170, "h": 36, "text": "Cross-Fade", "font_size": 14, "radius": 10, "bg_color": "#32221D", "fg_color": "#FAF0E4", "border_color": "#6E4A36", "border_width": 1, "name": "fx_fade", "bind": "fx_fade", "bind_target": "color", "events": [{"event": "click", "action": "call", "callback": "set_swipe_fx", "arg": 1}], "parent_name": "atelier_drawer"},
+    {"type": "button", "x": 392, "y": 90, "w": 182, "h": 36, "text": "Cinema Fade", "font_size": 14, "radius": 10, "bg_color": "#32221D", "fg_color": "#FAF0E4", "border_color": "#6E4A36", "border_width": 1, "name": "fx_cinema", "bind": "fx_cinema", "bind_target": "color", "events": [{"event": "click", "action": "call", "callback": "set_swipe_fx", "arg": 2}], "parent_name": "atelier_drawer"},
+
+    {"type": "button", "x": 28, "y": 146, "w": 138, "h": 36, "text": "Menu", "font_size": 13, "radius": 9, "bg_color": "#2E201B", "fg_color": "#FAF0E4", "border_color": "#6A4735", "border_width": 1, "events": [{"event": "click", "action": "call", "callback": "jump_scene", "arg": 2}], "parent_name": "atelier_drawer"},
+    {"type": "button", "x": 178, "y": 146, "w": 138, "h": 36, "text": "Dials", "font_size": 13, "radius": 9, "bg_color": "#2E201B", "fg_color": "#FAF0E4", "border_color": "#6A4735", "border_width": 1, "events": [{"event": "click", "action": "call", "callback": "jump_scene", "arg": 3}], "parent_name": "atelier_drawer"},
+    {"type": "button", "x": 328, "y": 146, "w": 138, "h": 36, "text": "Extraction", "font_size": 13, "radius": 9, "bg_color": "#2E201B", "fg_color": "#FAF0E4", "border_color": "#6A4735", "border_width": 1, "events": [{"event": "click", "action": "call", "callback": "jump_scene", "arg": 4}], "parent_name": "atelier_drawer"},
+    {"type": "button", "x": 478, "y": 146, "w": 138, "h": 36, "text": "Tasting", "font_size": 13, "radius": 9, "bg_color": "#2E201B", "fg_color": "#FAF0E4", "border_color": "#6A4735", "border_width": 1, "events": [{"event": "click", "action": "call", "callback": "jump_scene", "arg": 5}], "parent_name": "atelier_drawer"},
+    {"type": "button", "x": 628, "y": 146, "w": 144, "h": 36, "text": "Roast Lab", "font_size": 13, "radius": 9, "bg_color": "#2E201B", "fg_color": "#FAF0E4", "border_color": "#6A4735", "border_width": 1, "events": [{"event": "click", "action": "call", "callback": "jump_scene", "arg": 6}], "parent_name": "atelier_drawer"},
+    {"type": "rect", "x": 376, "y": 198, "w": 48, "h": 3, "bg_color": "#E8B07B", "radius": 2, "parent_name": "atelier_drawer"}
+  ]
+}

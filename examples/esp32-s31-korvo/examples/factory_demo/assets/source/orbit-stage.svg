@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="397" height="242" viewBox="0 0 397 242">
+  <!-- Amber light on the rear wall, with an elliptical perspective platform. -->
+  <path d="M83 135 C83 82 135 37 199 37 C263 37 315 82 315 135" fill="none" stroke="#4C3027"/>
+  <path d="M111 135 C111 93 150 62 199 62 C248 62 287 93 287 135" fill="none" stroke="#6A4532"/>
+  <path d="M138 135 C138 107 165 86 199 86 C233 86 260 107 260 135" fill="none" stroke="#9C6843" stroke-opacity=".65"/>
+  <ellipse cx="199" cy="191" rx="157" ry="47" fill="#211615" stroke="#58382A"/>
+  <ellipse cx="199" cy="187" rx="134" ry="33" fill="#2D1B18" stroke="#7E513A"/>
+  <ellipse cx="199" cy="184" rx="101" ry="25" fill="#422820" stroke="#9F6443"/>
+  <ellipse cx="199" cy="181" rx="59" ry="13" fill="#633F2B"/>
+  <path d="M59 213 C112 242 283 242 339 213" fill="none" stroke="#D38D5C" stroke-width="1.4" stroke-opacity=".65"/>
+  <path d="M171 218 H227" fill="none" stroke="#EFB681" stroke-width="2" stroke-linecap="round"/>
+</svg>

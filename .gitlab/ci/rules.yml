@@ -34,6 +34,9 @@
 .patterns-esp32_s3_usb_otg: &patterns-esp32_s3_usb_otg
   - "examples/esp32-s3-usb-otg/**/*"
 
+.patterns-esp32_s31_function_coreboard: &patterns-esp32_s31_function_coreboard
+  - "examples/esp32-s31-function-coreboard/**/*"
+
 .patterns-esp32_s31_korvo: &patterns-esp32_s31_korvo
   - "examples/esp32-s31-korvo/**/*"
 
@@ -140,6 +143,15 @@
       changes: *patterns-build_system
     - <<: *if-dev-push
       changes: *patterns-esp32_s3_usb_otg
+
+.rules:build:esp32_s31_function_coreboard:
+  rules:
+    - <<: *if-protected
+    - <<: *if-label-build
+    - <<: *if-dev-push
+      changes: *patterns-build_system
+    - <<: *if-dev-push
+      changes: *patterns-esp32_s31_function_coreboard
 
 .rules:build:esp32_s31_korvo:
   rules:

@@ -1,0 +1,54 @@
+{
+  "screen": "showcase",
+  "w": 800,
+  "h": 480,
+  "screen_bg": "#0B0A0A",
+  "swipe": true,
+  "swipe_target": true,
+  "font": "../assets/gsp/Montserrat-Medium.ttf",
+  "default_font_size": 14,
+  "font_charset": "",
+  "objects": [
+    {"type": "image", "name": "studio_bg", "x": 0, "y": 0, "w": 800, "h": 480, "image": "../assets/gsp/bg-studio3d.jpg", "codec": "jpeg", "quality": 88, "dither": true},
+
+    {"type": "rect", "x": 376, "y": 6, "w": 48, "h": 3, "bg_color": "#E8B07B", "radius": 2},
+    {"type": "image", "x": 28, "y": 18, "w": 34, "h": 34, "image": "../assets/gsp/bean-mark.svg"},
+    {"type": "label", "x": 72, "y": 16, "w": 240, "h": 36, "text": "Roast Lab", "font_size": 24, "fg_color": "#FAF0E4", "font": "../assets/gsp/LiberationSerif-Regular.ttf"},
+    {"type": "button", "x": 574, "y": 18, "w": 96, "h": 36, "text": "Studio", "font_size": 14, "radius": 10, "bg_color": "#241B19", "fg_color": "#E8B07B", "border_color": "#82573E", "border_width": 1, "events": [{"event": "click", "action": "drawer_open", "target_name": "controls", "animated": true}]},
+    {"type": "button", "x": 680, "y": 18, "w": 92, "h": 36, "text": "Factory", "font_size": 14, "radius": 10, "bg_color": "#241B19", "fg_color": "#FAF0E4", "border_color": "#6E4A36", "border_width": 1, "callback": "factory"},
+
+    {"type": "label", "x": 36, "y": 154, "w": 196, "h": 20, "text": "INTERACTIVE  3D", "font_size": 11, "fg_color": "#E8B07B"},
+    {"type": "label", "x": 36, "y": 180, "w": 196, "h": 42, "text": "Artisan Bean", "font_size": 30, "fg_color": "#FAF0E4", "font": "../assets/gsp/LiberationSerif-Regular.ttf", "name": "model_title", "bind": "model_title", "bind_target": "text", "font_charset": " ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"},
+    {"type": "label", "x": 36, "y": 230, "w": 186, "h": 44, "text": "Drag to spin 360°.\nPull top for lighting.", "font_size": 13, "fg_color": "#C7AE9D", "text_wrap": true},
+    {"type": "rect", "x": 36, "y": 288, "w": 64, "h": 1, "bg_color": "#7A523B"},
+    {"type": "label", "x": 36, "y": 304, "w": 196, "h": 22, "text": "016°  ·  -13°", "font_size": 12, "fg_color": "#A89080", "name": "pose_telemetry", "bind": "pose_telemetry", "bind_target": "text", "font_charset": " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ°·-+"},
+
+    {"type": "image", "x": 256, "y": 80, "w": 288, "h": 288, "image": "../assets/gsp/bean-placeholder.png", "name": "bean_canvas", "bind": "bean_canvas", "canvas": "push", "codec": "store"},
+
+    {"type": "button", "x": 600, "y": 164, "w": 164, "h": 42, "text": "Artisan Bean", "font_size": 14, "radius": 12, "bg_color": "#B86E42", "fg_color": "#FAF0E4", "border_color": "#E8B07B", "border_width": 1, "name": "btn_model_0", "bind": "btn_model_0", "bind_target": "color", "events": [{"event": "click", "action": "call", "callback": "select_model", "arg": 0}]},
+    {"type": "button", "x": 600, "y": 218, "w": 164, "h": 42, "text": "Espresso Cup", "font_size": 14, "radius": 12, "bg_color": "#241C1A", "fg_color": "#FAF0E4", "border_color": "#64483A", "border_width": 1, "name": "btn_model_1", "bind": "btn_model_1", "bind_target": "color", "events": [{"event": "click", "action": "call", "callback": "select_model", "arg": 1}]},
+    {"type": "button", "x": 600, "y": 272, "w": 164, "h": 42, "text": "Brass Ring", "font_size": 14, "radius": 12, "bg_color": "#241C1A", "fg_color": "#FAF0E4", "border_color": "#64483A", "border_width": 1, "name": "btn_model_2", "bind": "btn_model_2", "bind_target": "color", "events": [{"event": "click", "action": "call", "callback": "select_model", "arg": 2}]},
+
+    {"type": "rect", "x": 344, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+    {"type": "rect", "x": 360, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+    {"type": "rect", "x": 376, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+    {"type": "rect", "x": 392, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+    {"type": "rect", "x": 408, "y": 456, "w": 8, "h": 4, "bg_color": "#654738", "radius": 2},
+    {"type": "rect", "x": 424, "y": 456, "w": 24, "h": 4, "bg_color": "#E8B07B", "radius": 2},
+
+    {"type": "drawer", "x": 0, "y": 0, "w": 800, "h": 210, "name": "controls", "edge": "top", "open": false, "bg_color": "#1E1615DE", "border_color": "#7E553D", "border_width": 1},
+    {"type": "label", "x": 28, "y": 18, "w": 380, "h": 34, "text": "Studio Lighting & View", "font_size": 24, "fg_color": "#FAF0E4", "font": "../assets/gsp/LiberationSerif-Regular.ttf", "parent_name": "controls"},
+    {"type": "button", "x": 676, "y": 18, "w": 96, "h": 36, "text": "Done", "font_size": 14, "radius": 10, "bg_color": "#34241E", "fg_color": "#FAF0E4", "border_color": "#7A523B", "border_width": 1, "events": [{"event": "click", "action": "drawer_close", "target_name": "controls", "animated": true}], "parent_name": "controls"},
+
+    {"type": "label", "x": 28, "y": 64, "w": 240, "h": 20, "text": "STUDIO LIGHTING", "font_size": 11, "fg_color": "#E8B07B", "parent_name": "controls"},
+    {"type": "button", "x": 28, "y": 90, "w": 168, "h": 38, "text": "Warm Amber", "font_size": 14, "radius": 10, "bg_color": "#B3683F", "fg_color": "#FAF0E4", "events": [{"event": "click", "action": "call", "callback": "select_light", "arg": 0}], "parent_name": "controls"},
+    {"type": "button", "x": 208, "y": 90, "w": 168, "h": 38, "text": "Cool Daylight", "font_size": 14, "radius": 10, "bg_color": "#2C4D65", "fg_color": "#E6F4FF", "events": [{"event": "click", "action": "call", "callback": "select_light", "arg": 1}], "parent_name": "controls"},
+    {"type": "button", "x": 388, "y": 90, "w": 168, "h": 38, "text": "Copper & Cyan", "font_size": 14, "radius": 10, "bg_color": "#4F2E57", "fg_color": "#FCEBFF", "events": [{"event": "click", "action": "call", "callback": "select_light", "arg": 2}], "parent_name": "controls"},
+
+    {"type": "button", "x": 28, "y": 144, "w": 168, "h": 36, "text": "Wireframe", "font_size": 13, "radius": 10, "bg_color": "#1E2E3B", "fg_color": "#9FE0FF", "border_color": "#4F83A4", "border_width": 1, "name": "wire_btn", "bind": "wire_btn", "bind_target": "text", "font_charset": " ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz", "callback": "toggle_wireframe", "parent_name": "controls"},
+    {"type": "button", "x": 208, "y": 144, "w": 168, "h": 36, "text": "Auto-Spin", "font_size": 13, "radius": 10, "bg_color": "#2A3E36", "fg_color": "#A7F3D0", "border_color": "#487565", "border_width": 1, "callback": "toggle_spin", "parent_name": "controls"},
+    {"type": "button", "x": 388, "y": 144, "w": 168, "h": 36, "text": "Reset Pose", "font_size": 13, "radius": 10, "bg_color": "#2A201E", "fg_color": "#FAF0E4", "border_color": "#694B3E", "border_width": 1, "callback": "reset_pose", "parent_name": "controls"},
+    {"type": "button", "x": 576, "y": 144, "w": 196, "h": 36, "text": "Swipe Style", "font_size": 13, "radius": 10, "bg_color": "#34251E", "fg_color": "#E8B07B", "border_color": "#8E5E40", "border_width": 1, "callback": "cycle_swipe_fx", "parent_name": "controls"},
+    {"type": "rect", "x": 376, "y": 196, "w": 48, "h": 3, "bg_color": "#E8B07B", "radius": 2, "parent_name": "controls"}
+  ]
+}

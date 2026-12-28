@@ -39,6 +39,10 @@ examples/esp32-s3-usb-otg:
   enable:
     - if: IDF_TARGET == "esp32s3"
 
+examples/esp32-s31-function-coreboard:
+  enable:
+    - if: IDF_TARGET == "esp32s31"
+
 examples/esp32-s31-korvo:
   enable:
     - if: IDF_TARGET == "esp32s31"

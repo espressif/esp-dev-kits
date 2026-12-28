@@ -1,0 +1,8 @@
+version: "0.1.2"
+
+dependencies:
+  idf:
+    version: ">=6.1.0"
+  esp32_s31_function_coreboard:
+    path: "../../common_components/esp32_s31_function_coreboard"
+  espressif/usb: "*"

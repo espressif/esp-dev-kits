@@ -7,8 +7,6 @@ default_install_hook_types: [pre-commit,commit-msg]
 # Exclude third-party and auto-generated directories from all hooks
 exclude: |
   (?x)^(
-    examples/esp32-s31-korvo/examples/common_components/esp_video/.*|
-    examples/esp32-s31-korvo/examples/factory_demo/ui/.*|
     examples/esp32-s31-korvo/examples/factory_demo/assets/.*
   )$
 
