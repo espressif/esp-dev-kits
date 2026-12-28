@@ -59,6 +59,10 @@
 /docs/*/index/esp32p4-index.inc             @documentation/codeowners/esp32p4       @documentation/codeowners/hw
 /docs/*/esp32-p4-eye/                       @documentation/codeowners/esp32p4       @documentation/codeowners/hw @documentation/codeowners/ae
 /docs/*/esp32-p4-function-ev-board/         @documentation/codeowners/esp32p4       @documentation/codeowners/hw @documentation/codeowners/ae
+/docs/*/esp32-p4x-c5-core-board/            @documentation/codeowners/esp32p4       @documentation/codeowners/hw @documentation/codeowners/ae
+/docs/*/esp32-p4x-c5-function-ev-board/     @documentation/codeowners/esp32p4       @documentation/codeowners/hw @documentation/codeowners/ae
+/docs/*/esp32-p4x-eye/                      @documentation/codeowners/esp32p4       @documentation/codeowners/hw @documentation/codeowners/ae
+/docs/*/esp32-p4x-function-ev-board/        @documentation/codeowners/esp32p4       @documentation/codeowners/hw @documentation/codeowners/ae
 
 # ESP32-S2 Boards User guide
 

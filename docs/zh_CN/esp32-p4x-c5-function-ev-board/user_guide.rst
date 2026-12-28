@@ -12,17 +12,17 @@ ESP32-P4X-C5-Function-EV-Board
 
 本指南包括如下内容：
 
-- `开发板概述`_：简要介绍了开发板的软件和硬件
-- `开始开发应用`_：介绍了应用程序开发过程中的软硬件设置
-- `硬件参考`_：详细介绍了开发板的硬件
-- `硬件版本`_：列出了硬件历史版本和已知问题，并链接至历史版本开发板的入门指南（如有）
-- `相关文档`_：列出了相关文档的链接
-- `免责声明和版权公告`_: 链接到免责声明和版权公告。
+- `开发板概述`_：简要介绍了开发板的软件和硬件。
+- `开始开发应用`_：介绍了应用程序开发过程中的软硬件设置。
+- `硬件参考`_：详细介绍了开发板的硬件。
+- `硬件版本`_：列出了硬件历史版本和已知问题，并链接至历史版本开发板的入门指南（如有）。
+- `相关文档`_：列出了相关文档的链接。
+- `免责声明和版权公告`_：链接到免责声明和版权公告。
 
 开发板概述
 ==========
 
-ESP32-P4X-C5-Function-EV-Board 是一款基于 ESP32-P4 芯片的多媒体开发板。ESP32-P4 搭载双核 RISC-V 处理器，支持最大 32 MB PSRAM。此外，ESP32-P4 支持 USB 2.0 标准，MIPI-CSI/DSI，H264 Encoder 等多种外设，可满足客户对低成本、高性能、低功耗的多媒体产品的开发需求。
+ESP32-P4X-C5-Function-EV-Board 是一款基于 ESP32-P4 芯片的多媒体开发板。ESP32-P4 搭载双核 RISC-V 处理器，支持最大 32 MB PSRAM。此外，ESP32-P4 支持 USB 2.0 标准，MIPI CSI/DSI，H264 Encoder 等多种外设，可满足客户对低成本、高性能、低功耗的多媒体产品的开发需求。
 
 此开发板搭载 ESP32-C5-MINI-1 模组，支持 2.4 GHz & 5 GHz 双频 Wi-Fi 6 及 Bluetooth 5 (LE)，用于 Wi-Fi 和蓝牙通信；它还配置了一块 7 英寸电容式触摸屏，分辨率为 1024 x 600，并配有一颗 200 万像素的 MIPI CSI 接口摄像头，丰富了用户的交互体验。该开发板适用于可视门铃、网络摄像头、智能家居中控屏、LCD 电子价签、两轮车仪表盘等产品的原型构建。
 
@@ -142,10 +142,10 @@ ESP32-P4X-C5-Function-EV-Board 的主要组件和连接方式如下图所示。
      - USB Type-C 接口，支持 USB 2.0 Full-speed 速率，可烧录固件至 ESP32-P4 芯片，可通过 USB 协议与芯片通信，也可用于 JTAG 调试。
    * - 17
      - USB 2.0 Type-C Port（USB 2.0 Type-C 接口）
-     - USB 2.0 Type-C 接口与 ESP32-P4 芯片的 USB 2.0 OTG High-Speed 接口连接，支持 USB 2.0 标准。通过该接口进行 USB 通讯时，ESP32-P4 作为 USB 设备连接至其他 USB 主机设备。USB 2.0 Type-C 接口和 USB 2.0 Type-A 接口需要二选一使用，不能同时使用。该接口也可用作开发板的供电接口。
+     - USB 2.0 Type-C 接口与 ESP32-P4 芯片的 USB 2.0 High-Speed OTG 接口连接，支持 USB 2.0 标准。通过该接口进行 USB 通讯时，ESP32-P4 作为 USB 设备连接至其他 USB 主机设备。USB 2.0 Type-C 接口和 USB 2.0 Type-A 接口需要二选一使用，不能同时使用。该接口也可用作开发板的供电接口。
    * - 18
      - USB 2.0 Type-A Port （USB 2.0 Type-A 接口）
-     - USB 2.0 Type-A 接口与 ESP32-P4 芯片的 USB 2.0 OTG High-Speed 接口连接，支持 USB 2.0 标准。通过该接口进行 USB 通讯时，ESP32-P4 作为 USB 主机与其它 USB 设备连接，对外提供最高 500 mA 电流。USB 2.0 Type-C 接口和 USB 2.0 Type-A 接口需要二选一使用，不能同时使用。
+     - USB 2.0 Type-A 接口与 ESP32-P4 芯片的 USB 2.0 High-Speed OTG 接口连接，支持 USB 2.0 标准。通过该接口进行 USB 通讯时，ESP32-P4 作为 USB 主机与其它 USB 设备连接，对外提供最高 500 mA 电流。USB 2.0 Type-C 接口和 USB 2.0 Type-A 接口需要二选一使用，不能同时使用。
 
 .. list-table::
    :widths: 10 20 70
@@ -234,7 +234,7 @@ ESP32-P4X-C5-Function-EV-Board 的包装盒中包含以下配件：
 
 以下为开发板的应用示例：
 
-- :project:`ESP_Brookesia Phone <examples/esp32-p4-function-ev-board/examples/esp_brookesia_phone>` - 展示了一个类似安卓的界面，使用 ESP_Brookesia，利用开发板上的 MIPI-DSI、MIPI-CSI、ESP32-C5、SD 卡和音频接口运行多个应用程序，为高效的多媒体应用开发提供了基础。
+- :project:`ESP_Brookesia Phone <examples/esp32-p4-function-ev-board/examples/esp_brookesia_phone>` - 展示了一个类似安卓的界面，使用 ESP_Brookesia，利用开发板上的 MIPI DSI、MIPI CSI、ESP32-C5、SD 卡和音频接口运行多个应用程序，为高效的多媒体应用开发提供了基础。
 
 可以通过 `ESP Launchpad <https://espressif.github.io/esp-launchpad/?flashConfigURL=https://espressif2022.github.io/ESP32-P4-Function-EV-Board/launchpad.toml>`__ 直接在浏览器中体验出厂示例及其他预编译示例。ESP Launchpad 提供便捷的固件烧录方式，无需安装 ESP-IDF，也无需自行编译源代码。
 
