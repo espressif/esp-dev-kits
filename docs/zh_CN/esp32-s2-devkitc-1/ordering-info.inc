@@ -22,7 +22,7 @@
      - 8 MB
      - 2 MB
      - PCB 板载天线
-   * - ESP32-S2-DevKitC-1U-N8R2
+   * - ESP32-S2-DevKitC-1U-N8R2（停产）
      - ESP32-S2-SOLO-2U
      - 8 MB
      - 2 MB

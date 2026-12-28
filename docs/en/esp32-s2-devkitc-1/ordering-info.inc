@@ -22,7 +22,7 @@ The development board has a variety of variants to choose from, as shown in the 
      - 8 MB
      - 2 MB
      - PCB on-board antenna
-   * - ESP32-S2-DevKitC-1U-N8R2
+   * - ESP32-S2-DevKitC-1U-N8R2 (EOL)
      - ESP32-S2-SOLO-2U
      - 8 MB
      - 2 MB

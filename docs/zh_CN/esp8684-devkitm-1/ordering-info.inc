@@ -23,7 +23,7 @@
      - ---
      - PCB 板载天线
    * - ESP8684-DevKitM-1-H4（NRND）
-     - ESP8684-MINI-1/1U
+     - ESP8684-MINI-1
      - 4 MB
      - ---
      - ---
