@@ -1442,7 +1442,7 @@ documents:
       revision_date: 2026-07-22
       language: en
       document_storage: docs
-      document_link: https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/other/esp-module-prog-1-r/user_guide.html
+      document_link: https://docs.espressif.com/projects/esp-dev-kits/en/latest/other/esp-module-prog-1-r/user_guide.html
       document_summary: This user guide will help you get started with ESP-Module-Prog-1(R) and will also provide more in-depth information.
       notify_subscribers: true
       visibility_on_website: show
