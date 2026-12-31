@@ -12,17 +12,17 @@ This user guide will help you get started with ESP32-P4X-C5-Function-EV-Board an
 
 The document consists of the following major sections:
 
-- `Board Overview`_: A brief introduction to the board's software and hardware
-- `Start Application Development`_: Hardware and software setup for application development
-- `Hardware Reference`_: Detailed information about the board's hardware
-- `Hardware Revision Details`_: Hardware revision history and known issues, with links to user guides for previous board versions (if any)
-- `Related Documents`_: Links to related documentation
+- `Board Overview`_: A brief introduction to the board's software and hardware.
+- `Start Application Development`_: Hardware and software setup for application development.
+- `Hardware Reference`_: Detailed information about the board's hardware.
+- `Hardware Revision Details`_: Hardware revision history and known issues, with links to user guides for previous board versions (if any).
+- `Related Documents`_: Links to related documentation.
 - `Disclaimer and Copyright Notice`_: Link to the disclaimer and copyright notice.
 
 Board Overview
 ==============
 
-ESP32-P4X-C5-Function-EV-Board is a multimedia development board based on the ESP32-P4 chip. ESP32-P4 features a dual-core RISC-V processor and supports up to 32 MB PSRAM. In addition, ESP32-P4 supports USB 2.0 specification, MIPI-CSI/DSI, H264 Encoder, and various other peripherals, meeting the development needs of low-cost, high-performance, low-power multimedia products.
+ESP32-P4X-C5-Function-EV-Board is a multimedia development board based on the ESP32-P4 chip. ESP32-P4 features a dual-core RISC-V processor and supports up to 32 MB PSRAM. In addition, ESP32-P4 supports USB 2.0 specification, MIPI CSI/DSI, H264 Encoder, and various other peripherals, meeting the development needs of low-cost, high-performance, low-power multimedia products.
 
 The board is equipped with the ESP32-C5-MINI-1 module, which supports 2.4 GHz & 5 GHz dual-band Wi-Fi 6 and Bluetooth 5 (LE) for Wi-Fi and Bluetooth communication. The board also includes a 7-inch capacitive touch screen with a resolution of 1024 x 600 and a 2MP camera with MIPI CSI, enriching the user interaction experience. The development board is suitable for prototyping a wide range of products, including visual doorbells, network cameras, smart home central control screens, LCD electronic price tags, two-wheel vehicle dashboards, etc.
 
@@ -42,7 +42,7 @@ The board has the following features:
 - **On-board Module**: ESP32-C5-MINI-1, supports 2.4 GHz & 5 GHz dual-band Wi-Fi 6, Bluetooth 5 (LE), and IEEE 802.15.4
 - **Display**: MIPI DSI interface, can connect a 7-inch capacitive touch screen (1024 × 600)
 - **Camera**: MIPI CSI interface, can connect a 2MP camera
-- **Audio**: ES8311 audio codec chip, NS4150B audio power amplifier, onboard microphone, speaker output port
+- **Audio**: ES8311 audio codec chip, NS4150B audio power amplifier, on-board microphone, speaker output port
 - **Storage**: MicroSD card slot (4-bit mode)
 - **USB**: USB 2.0 OTG Type-C port, USB 2.0 Type-A port, USB Full-Speed port, USB Serial/JTAG port
 - **Network**: RJ45 Ethernet port (10/100 Mbps adaptive)
@@ -103,7 +103,7 @@ The key components on the front and back of the board are described below, start
      - The connector can be used with ESP-Prog or other UART tools to flash firmware onto the ESP32-C5 module.
    * - 4
      - Microphone
-     - Onboard microphone connected to the Audio Codec Chip.
+     - On-board microphone connected to the Audio Codec Chip.
    * - 5
      - Reset Button
      - Resets the board.
@@ -121,7 +121,7 @@ The key components on the front and back of the board are described below, start
      - A power regulator that converts a 5 V supply to a 3.3 V output.
    * - 10
      - BOOT Button
-     - The boot mode control button. Press the **Reset Button** while holding down the **BOOT Button** to reset ESP32-P4 and enter firmware download mode. Firmware can then be downloaded to onboard SPI flash via the USB Serial/JTAG Port.
+     - The boot mode control button. Press the **Reset Button** while holding down the **BOOT Button** to reset ESP32-P4 and enter firmware download mode. Firmware can then be downloaded to on-board SPI flash via the USB Serial/JTAG Port.
    * - 11
      - Ethernet PHY IC
      - Ethernet PHY chip IP101GR connected to the ESP32-P4 EMAC RMII interface and RJ45 Ethernet Port.
@@ -142,10 +142,10 @@ The key components on the front and back of the board are described below, start
      - USB Type-C port that supports USB 2.0 Full-speed data rate. It can be used to flash firmware to the ESP32-P4 chip, communicate with the chip via the USB protocol, and perform JTAG debugging.
    * - 17
      - USB 2.0 Type-C Port
-     - The USB 2.0 Type-C Port is connected to the USB 2.0 OTG High-Speed interface of ESP32-P4, compliant with the USB 2.0 specification. When communicating with other devices via this port, ESP32-P4 acts as a USB device connecting to a USB host. Please note that the USB 2.0 Type-C Port and USB 2.0 Type-A Port cannot be used simultaneously. This port can also be used for powering the board.
+     - The USB 2.0 Type-C Port is connected to the USB 2.0 High-Speed OTG interface of ESP32-P4, compliant with the USB 2.0 specification. When communicating with other devices via this port, ESP32-P4 acts as a USB device connecting to a USB host. Please note that the USB 2.0 Type-C Port and USB 2.0 Type-A Port cannot be used simultaneously. This port can also be used for powering the board.
    * - 18
      - USB 2.0 Type-A Port
-     - The USB 2.0 Type-A Port is connected to the USB 2.0 OTG High-Speed interface of ESP32-P4, compliant with the USB 2.0 specification. When communicating with other devices via this port, ESP32-P4 acts as a USB host, providing up to 500 mA of current. Please note that the USB 2.0 Type-C Port and USB 2.0 Type-A Port cannot be used simultaneously.
+     - The USB 2.0 Type-A Port is connected to the USB 2.0 High-Speed OTG interface of ESP32-P4, compliant with the USB 2.0 specification. When communicating with other devices via this port, ESP32-P4 acts as a USB host, providing up to 500 mA of current. Please note that the USB 2.0 Type-C Port and USB 2.0 Type-A Port cannot be used simultaneously.
 
 .. list-table::
    :widths: 10 20 70
@@ -188,7 +188,7 @@ The key components on the front and back of the board are described below, start
      - MicroSD Card Slot
      - The development board supports a MicroSD card in 4-bit mode and can store or play audio files from the MicroSD card.
 
-.. [1] By default, the onboard SPI flash connected to the ESP32-P4 chip operates at a maximum clock frequency of 80 MHz and does not support the auto suspend feature. If you have a requirement for a higher flash clock frequency of 120 MHz or if you need the flash auto suspend feature, please `contact us <https://www.espressif.com/en/contact-us/sales-questions>`_.
+.. [1] By default, the on-board SPI flash connected to the ESP32-P4 chip operates at a maximum clock frequency of 80 MHz and does not support the auto suspend feature. If you have a requirement for a higher flash clock frequency of 120 MHz or if you need the flash auto suspend feature, please `contact us <https://www.espressif.com/en/contact-us/sales-questions>`_.
 
 .. note::
 
@@ -234,7 +234,7 @@ Application Examples
 
 The following application examples are available for ESP32-P4X-C5-Function-EV-Board:
 
-- :project:`ESP_Brookesia Phone <examples/esp32-p4-function-ev-board/examples/esp_brookesia_phone>` - Demonstrates an Android-like interface with multiple applications using ESP_Brookesia, utilizing MIPI-DSI, MIPI-CSI, ESP32-C5, SD card, and audio interfaces on the development board, providing a basis for efficient multimedia application development.
+- :project:`ESP_Brookesia Phone <examples/esp32-p4-function-ev-board/examples/esp_brookesia_phone>` - Demonstrates an Android-like interface with multiple applications using ESP_Brookesia, utilizing MIPI DSI, MIPI CSI, ESP32-C5, SD card, and audio interfaces on the development board, providing a basis for efficient multimedia application development.
 
 Alternatively, you can try the factory demo and other prebuilt examples directly in your web browser using `ESP Launchpad <https://espressif.github.io/esp-launchpad/?flashConfigURL=https://espressif2022.github.io/ESP32-P4-Function-EV-Board/launchpad.toml>`__. ESP Launchpad provides a convenient way to flash firmware to your board without installing ESP-IDF or compiling the source code.
 

@@ -10,9 +10,9 @@ ESP32-P4X-EYE
 
 This user guide will help you get started with ESP32-P4X-EYE and will also provide more in-depth information.
 
-ESP32-P4X-EYE is a vision development board based on the ESP32-P4 chip, mainly targeting camera applications. ESP32-P4 features a dual-core RISC-V processor and supports up to 32 MB of PSRAM. In addition, ESP32-P4 supports USB 2.0 standard, MIPI-CSI/DSI, H264 Encoder, and various other peripherals. With all of its outstanding features, the board is an ideal choice for developing low-cost, high-performance, low-power network-connected audio and video products.
+ESP32-P4X-EYE is a vision development board based on the ESP32-P4 chip, mainly targeting camera applications. ESP32-P4 features a dual-core RISC-V processor and supports up to 32 MB of PSRAM. In addition, ESP32-P4 supports USB 2.0 standard, MIPI CSI/DSI, H264 Encoder, and various other peripherals. With all of its outstanding features, the board is an ideal choice for developing low-cost, high-performance, low-power network-connected audio and video products.
 
-The board integrates the ESP32-C6-MINI-1U module for Wi-Fi and Bluetooth communication. It supports MIPI-CSI camera interface and USB 2.0 High-Speed device mode. Rich onboard features include a camera, display, microphone, and MicroSD card, enabling real-time monitoring of the environment and collection of image and audio data. It is suitable for applications such as smart surveillance cameras, vision model detection, and edge computing in IoT that require real-time image processing and wireless communication.
+The board integrates the ESP32-C6-MINI-1U module for Wi-Fi and Bluetooth communication. It supports MIPI CSI camera interface and USB 2.0 High-Speed device mode. Rich on-board features include a camera, display, microphone, and MicroSD card, enabling real-time monitoring of the environment and collection of image and audio data. It is suitable for applications such as smart surveillance cameras, vision model detection, and edge computing in IoT that require real-time image processing and wireless communication.
 
 Most of the I/O pins are broken out to the pin header for easy interfacing. Developers can connect peripherals with jumper wires.
 
@@ -75,7 +75,7 @@ The key components of the top PCB are described in a clockwise direction. To fac
    * - Test Points
      - Provides access points for programming and testing the ESP32-C6-MINI-1U; can be connected via Dupont wires.
    * - USB 2.0 Device Port
-     - Connected to the USB 2.0 OTG High-Speed interface of ESP32-P4, compliant with the USB 2.0 specification. When communicating with other devices via this port, ESP32-P4 acts as a USB device connecting to a USB host. USB 2.0 Device Port can also be used for powering the board.  Marked with ``USB 2.0`` on the enclosure.
+     - Connected to the USB 2.0 High-Speed OTG interface of ESP32-P4, compliant with the USB 2.0 specification. When communicating with other devices via this port, ESP32-P4 acts as a USB device connecting to a USB host. USB 2.0 Device Port can also be used for powering the board.  Marked with ``USB 2.0`` on the enclosure.
    * - USB Debug Port
      - Used for board power, firmware flashing, and connecting to USB-Serial-JTAG interface of ESP32-P4. Marked with ``Debug`` on the enclosure.
    * - Power Switch
