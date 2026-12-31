@@ -18,6 +18,7 @@ extensions += [ 'sphinx_copybutton',
                 'esp_docs.esp_extensions.dummy_build_system',
                 'esp_docs.esp_extensions.run_doxygen',
                 'feedback_doc_ids',
+                'linkcheck_locations',
                 ]
 # link roles config
 github_repo = 'espressif/esp-dev-kits'

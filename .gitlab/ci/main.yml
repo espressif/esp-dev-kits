@@ -1,0 +1,8 @@
+# Normal pipelines, including the separate ordering-information schedule.
+include:
+  - local: '.gitlab/ci/pre_check.yml'
+  - local: '.gitlab/ci/pre_commit.yml'
+  - local: '.gitlab/ci/build.yml'
+  - local: '.gitlab/ci/docs.yml'
+  - local: '.gitlab/ci/deploy.yml'
+  - local: '.gitlab/ci/rules.yml'

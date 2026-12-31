@@ -3,6 +3,7 @@ stages:
   - build
   - build_doc
   - deploy
+  - notify_links
 
 workflow:
   rules:
@@ -39,9 +40,11 @@ before_script:
   - export LC_ALL="C.UTF-8" # Add UTF-8 support
 
 include:
-  - '.gitlab/ci/pre_check.yml'
-  - '.gitlab/ci/pre_commit.yml'
-  - '.gitlab/ci/build.yml'
-  - '.gitlab/ci/docs.yml'
-  - '.gitlab/ci/deploy.yml'
-  - '.gitlab/ci/rules.yml'
+  - local: '.gitlab/ci/main.yml'
+    rules:
+      - if: '$CI_PIPELINE_SOURCE == "schedule" && $LINKCHECK_SCHEDULE == "1"'
+        when: never
+      - when: always
+  - local: '.gitlab/ci/linkcheck.yml'
+    rules:
+      - if: '$CI_PIPELINE_SOURCE == "schedule" && $LINKCHECK_SCHEDULE == "1"'
