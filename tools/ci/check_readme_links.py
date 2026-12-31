@@ -2,19 +2,8 @@
 #
 # Checks that all links in the readme markdown files are valid
 #
-# Copyright 2020 Espressif Systems (Shanghai) PTE LTD
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-#     http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+# SPDX-FileCopyrightText: 2020-2026 Espressif Systems (Shanghai) CO LTD
+# SPDX-License-Identifier: Apache-2.0
 #
 
 import argparse
@@ -27,6 +16,7 @@ import urllib.error
 import urllib.request
 from collections import defaultdict, namedtuple
 from pathlib import Path
+from urllib.parse import urldefrag, urlsplit
 
 EXCLUDE_FOLDERS = [".git",
                    "examples/esp32-s2-touch-devkit-1",
@@ -40,7 +30,8 @@ EXCLUDE_DOCS_LIST = []
 # The apple apps links are not accessible from the company network for some reason
 EXCLUDE_URL_LIST = ["https://docs.lvgl.io/master/porting/display.html?", "https://www.espressif.com/zh-hans/contact-us/sales-questions", "https://www.espressif.com/en/products/devkits", "https://www.espressif.com/zh-hans/products/devkits", "http://www.espressif.com/en/company/contact/pre-sale-questions-crm", "https://www.freetype.org/freetype2/docs/tutorial/step1.html"]
 
-Link = namedtuple('Link', ['file', 'url'])
+Link = namedtuple('Link', ['file', 'url', 'line'])
+Link.__new__.__defaults__ = (0,)
 
 
 class ReadmeLinkError(Exception):
@@ -105,25 +96,18 @@ def check_file_links(file_links):
     return errors
 
 
-def get_folder_md_links(folder):
-    MD_LINK_RE = r'\[.+?\]\((.+?)(#.+)?\)'
-
-    path = Path(os.getenv('DEV_KITS_PATH'))
+def get_folder_md_links(folder, root=None):
+    root = Path(root or os.getenv('DEV_KITS_PATH') or '.')
     links = []
 
-    for path in (path / folder).rglob('*.md'):
+    for path in (root / folder).rglob('*.md'):
+        relative = path.relative_to(root).as_posix()
+        if any(relative == excluded or relative.startswith(excluded + '/') for excluded in EXCLUDE_FOLDERS):
+            continue
         if any([path.match(exclude_doc) for exclude_doc in EXCLUDE_DOCS_LIST]):
             print('{} - excluded'.format(path))
             continue
-
-        with path.open(encoding='utf8') as f:
-            content = f.read()
-
-        for url in re.findall(MD_LINK_RE, content):
-            link = Link(path, url[0].lstrip())
-            # Ignore "local" links
-            if not link.url.startswith('#'):
-                links.append(link)
+        links.extend(get_file_md_links(path))
 
     return links
 
@@ -136,8 +120,8 @@ def get_file_md_links(file):
     with path.open(encoding='utf8') as f:
         content = f.read()
 
-    for url in re.findall(MD_LINK_RE, content):
-        link = Link(path, url[0].lstrip())
+    for match in re.finditer(MD_LINK_RE, content):
+        link = Link(path, match.group(1).lstrip(), content.count('\n', 0, match.start()) + 1)
         # Ignore "local" links
         if not link.url.startswith('#'):
             links.append(link)
@@ -145,7 +129,52 @@ def get_file_md_links(file):
     return links
 
 
+def write_scheduled_report(report_path):
+    sys.path.append(str(Path(__file__).resolve().parents[1] / 'linkcheck'))
+    from linkcheck_report import check_local_link, check_web_urls, merge_results, write_report
+
+    root = Path(os.getenv('DEV_KITS_PATH') or '.').resolve()
+    links, results, errors = [], [], []
+    try:
+        for folder in sorted(root.iterdir()):
+            # CI scans a clean checkout. Do not scan generated output or hidden tooling.
+            if folder.is_dir() and not folder.name.startswith('.') and folder.name != 'linkcheck-reports':
+                links.extend(get_folder_md_links(folder.name, root))
+        for name in INCLUDE_DOCS_LIST:
+            links.extend(get_file_md_links(root / name))
+        web = defaultdict(list)
+        for link in links:
+            source = link.file.relative_to(root).as_posix()
+            location = {'file': source, 'line': link.line}
+            scheme = urlsplit(link.url).scheme.lower()
+            if scheme in ('http', 'https'):
+                url = urldefrag(link.url)[0]
+                if url in EXCLUDE_URL_LIST:
+                    # Keep ignored links visible so they are not mistaken for removed links.
+                    results.append(dict(kind='web', url=url, status='ignored', code=None,
+                                        detail='Excluded by README linkcheck configuration',
+                                        locations=[location]))
+                else:
+                    web[url].append(location)
+            elif not scheme and not link.url.startswith('//'):
+                result = check_local_link(root, source, link.url)
+                result['locations'] = [location]
+                results.append(result)
+        for url, result in check_web_urls(web).items():
+            result['locations'] = web[url]
+            results.append(result)
+    except Exception as error:
+        errors.append('{}: {}'.format(type(error).__name__, error))
+    results = merge_results(results)
+    write_report(report_path, results, errors)
+    print('Scheduled README scan: {} results, {} missing candidates, {} scan errors'.format(
+        len(results), sum(result['status'] == 'missing' for result in results), len(errors)))
+    return 2 if errors else int(any(result['status'] == 'missing' for result in results))
+
+
 def check_readme_links(args):
+    if getattr(args, 'report', None):
+        return write_scheduled_report(args.report)
     dir_path = './'
     # Get all entries
     entries = os.listdir(dir_path)
@@ -197,6 +226,9 @@ if __name__ == '__main__':
 
     parser = argparse.ArgumentParser(description='check_readme_links.py: Checks for dead links in example READMEs', prog='check_readme_links.py')
     parser.add_argument('--skip-weburl', '-w', action='store_true', help='Skip checking of web URLs, only check links to local files')
+    parser.add_argument('--report', help='Write a complete JSON report for the scheduled monitor (includes web URLs)')
     args = parser.parse_args()
+    if args.report and args.skip_weburl:
+        parser.error('--report requires web checks; do not combine it with --skip-weburl')
 
     sys.exit(check_readme_links(args))

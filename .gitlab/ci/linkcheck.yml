@@ -1,0 +1,52 @@
+# Included only for schedules with LINKCHECK_SCHEDULE=1.
+variables:
+  ESP_IDF_DOC_ENV_IMAGE: "$CI_DOCKER_REGISTRY/esp-idf-doc-env-v5.4:1-1"
+
+.linkcheck_runner:
+  image: $ESP_IDF_DOC_ENV_IMAGE
+  tags: [check_doc_links]
+  variables:
+    GIT_SUBMODULE_STRATEGY: recursive
+  before_script:
+    - export LC_ALL=C.UTF-8
+    - cd "$CI_PROJECT_DIR"
+  artifacts:
+    when: always
+    expire_in: 14 days
+
+check_readme_links:
+  extends: .linkcheck_runner
+  stage: pre_check
+  # The notifier validates report completeness and determines pipeline failure.
+  allow_failure: true
+  script:
+    - python tools/ci/check_readme_links.py --report linkcheck-reports/readme.json
+  artifacts:
+    paths: [linkcheck-reports/readme.json]
+
+check_doc_links:
+  extends: .linkcheck_runner
+  stage: pre_check
+  allow_failure: true
+  script:
+    - pip install -r docs/requirements.txt
+    - python tools/linkcheck/linkcheck_monitor.py --report linkcheck-reports/docs.json
+  artifacts:
+    paths:
+      - linkcheck-reports/docs.json
+      - linkcheck-reports/build/*/*/linkcheck/
+      - linkcheck-reports/build/*/*/sphinx-build-output-linkcheck.txt
+
+confirm_and_notify_links:
+  extends: .linkcheck_runner
+  stage: notify_links
+  when: delayed
+  start_in: 30 minutes
+  dependencies: [check_readme_links, check_doc_links]
+  # Serialize issue lookups and writes across overlapping schedules/retries.
+  resource_group: linkcheck-notifications
+  script:
+    - pip install 'PyYAML>=6.0'
+    - python tools/linkcheck/linkcheck_notify.py --readme-report linkcheck-reports/readme.json --docs-report linkcheck-reports/docs.json --report linkcheck-reports/confirmed.json
+  artifacts:
+    paths: [linkcheck-reports/confirmed.json]
